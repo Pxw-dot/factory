@@ -108,10 +108,12 @@ void chassis_task(void const * argument)//烧录代码前要把轮子摆正，为了初始化航向
          chassis_move.chassis_drive_speed_pid[2].out,
          chassis_move.chassis_drive_speed_pid[3].out);
         
+        osDelay(1);
+        
          DJ_Motor_Enable(&DirectionTxFrame,CAN_GIMBAL_ALL_ID,0,chassis_move.chassis_course_speed_pid[0].out,
                                                                chassis_move.chassis_course_speed_pid[1].out,0);
         
-	   osDelay(2);
+	    osDelay(1);
     }
 }
 
@@ -405,8 +407,7 @@ static void chassis_set_mode(chassis_move_t *chassis_move_mode)
     chassis_behaviour_mode_set(chassis_move_mode);
 }
 //6020
-//2	4       
-//3	1       0 1  0x206 0x207
+//0 1  0x206 0x207
 
 //3508
 //3 2    0x204 0x203
@@ -436,7 +437,7 @@ static void chassis_vector_to_agv_calculate(float wheel_angle[2],float wheel_spe
 		}
 		else
 				drct[0] = -1;
-		wheel_speed[0] = drct[0]*sqrt(pow((vy_set + wz_set*0.707f),2)+pow(vx_set + wz_set*0.707f,2));
+		wheel_speed[0] = drct[0]*sqrt(pow((vy_set + wz_set*0.707f),2)+pow((vx_set + wz_set*0.707f),2));
 
 		//1
 		wheel_angle[1]=Angle_Limit(atan2(vy_set + wz_set*0.707f,vx_set - wz_set*0.707f)/PI*180.0,360.0f);//315(-45)  (0 -- 360)
@@ -450,7 +451,7 @@ static void chassis_vector_to_agv_calculate(float wheel_angle[2],float wheel_spe
 		}
 		else
 				drct[2]= 1;
-		wheel_speed[1] = drct[2]*sqrt(pow((vy_set + wz_set*0.707f),2)+pow(vx_set - wz_set*0.707f,2));
+		wheel_speed[1] = drct[2]*sqrt(pow((vy_set + wz_set*0.707f),2)+pow((vx_set - wz_set*0.707f),2));
         wheel_speed[2]= wz_set-vx_set-vy_set;
         wheel_speed[3]= wz_set+vx_set-vy_set;
 //	}
@@ -477,7 +478,7 @@ static void chassis_vector_to_agv_calculate(float wheel_angle[2],float wheel_spe
 		
 		if(vx_set == 0 && vy_set == 0 && wz_set == 0)//摇杆回中时，保持6020角度
 		{
-			for(int i=0;i<2;i++)//memcpy狗都不用
+			for(int i=0;i<2;i++)
 			wheel_angle[i] = last_wheel_angle[i];
 		}
 		else

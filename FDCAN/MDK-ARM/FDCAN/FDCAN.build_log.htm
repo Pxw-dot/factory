@@ -27,11 +27,16 @@ Project File Date:  10/30/2025
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 7 (build 960)', folder: 'C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin'
 Build target 'FDCAN'
-compiling chassis_task.c...
+compiling chassis_behaviour.c...
+..\TASK\chassis_behaviour.c(14): warning:  #177-D: variable "halt"  was declared but never referenced
+  	static uint8_t halt = 0;
+..\TASK\chassis_behaviour.c(15): warning:  #177-D: variable "flag"  was declared but never referenced
+  	static uint8_t flag=0;
+..\TASK\chassis_behaviour.c: 2 warnings, 0 errors
 linking...
-Program Size: Code=54540 RO-data=1776 RW-data=736 ZI-data=21648  
+Program Size: Code=54548 RO-data=1776 RW-data=736 ZI-data=21648  
 FromELF: creating hex file...
-"FDCAN\FDCAN.axf" - 0 Error(s), 0 Warning(s).
+"FDCAN\FDCAN.axf" - 0 Error(s), 2 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -53,7 +58,7 @@ Package Vendor: Keil
 <h2>Collection of Component Files used:</h2>
 
    * Component: ARM::CMSIS:CORE@6.1.0
-Build Time Elapsed:  00:00:05
+Build Time Elapsed:  00:00:06
 </pre>
 </body>
 </html>

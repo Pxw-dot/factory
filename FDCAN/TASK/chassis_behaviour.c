@@ -18,7 +18,7 @@ void chassis_behaviour_mode_set(chassis_move_t *chassis_move_mode)
         return;
     }
 			chassis_move_mode->last_chassis_mode = chassis_move_mode->chassis_mode;
-//		//¸úËæÔÆÌ¨
+		//¸úËæÔÆÌ¨
 //    if (chassis_move_mode->get_gimbal_data->rc_data.rc_sl==1)
 //    {
 //        chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
@@ -108,11 +108,11 @@ void chassis_behaviour_mode_set(chassis_move_t *chassis_move_mode)
           {
               chassis_behaviour_mode = CHASSIS_FLY;
           }
-          else if(chassis_move_mode->chassis_RC->rc.s[0]==0)
+        else if(chassis_move_mode->chassis_RC->rc.s[0]==0)
           {
               chassis_behaviour_mode = CHASSIS_ALONE;
           }
-          if(chassis_move_mode->chassis_RC->rc.s[1]==1)
+        if(chassis_move_mode->chassis_RC->rc.s[1]==1)
           {
               chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
           }
