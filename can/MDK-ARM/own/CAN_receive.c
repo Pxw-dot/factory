@@ -23,7 +23,7 @@
 
 
 extern CAN_HandleTypeDef hcan1;
-//extern CAN_HandleTypeDef hcan2;
+extern CAN_HandleTypeDef hcan2;
 //motor.data read
 #define get_motor_measure(ptr, data)                                    \
     {                                                                   \
@@ -78,7 +78,8 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 {
     CAN_RxHeaderTypeDef rx_header;
     uint8_t rx_data[8];
-
+if(hcan==&hcan1)
+{
     HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rx_header, rx_data);
 
     switch (rx_header.StdId)
@@ -112,6 +113,11 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
             break;
         }
     }
+}
+if(hcan==&hcan2)
+{
+    HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rx_header, rx_data);
+}
 
 }
 
@@ -202,7 +208,7 @@ void CAN_cmd_chassis(int16_t motor1, int16_t motor2, int16_t motor3, int16_t mot
     uint32_t send_mail_box;
 	
 	//CAN∑¢ÀÕ…Ë÷√
-    chassis_tx_message.StdId = 0x1ff;
+    chassis_tx_message.StdId = 0x200;
     chassis_tx_message.IDE = CAN_ID_STD;
     chassis_tx_message.RTR = CAN_RTR_DATA;
     chassis_tx_message.DLC = 0x08;

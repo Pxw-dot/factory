@@ -1,0 +1,6 @@
+#ifndef __CHASSIS_POWER_CONTRL_H
+#define __CHASSIS_POWER_CONTRL_H
+
+#define OPEN_SUPERPOWER 0
+
+#endif

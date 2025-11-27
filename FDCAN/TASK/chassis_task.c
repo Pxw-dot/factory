@@ -71,10 +71,10 @@ void chassis_task(void const * argument)//烧录代码前要把轮子摆正，为了初始化航向
     chassis_init(&chassis_move);//底盘初始化
     
     //判断底盘电机是否都在线
-    while (chassis_motor_detect())
-    {
-        vTaskDelay(1000);//保证全部初始化完毕
-    }
+//    while (chassis_motor_detect())
+//    {
+//        vTaskDelay(1000);//保证全部初始化完毕
+//    }
 /*......................................................................................................*/
 //    can2_filter_init();
 //    dm_motor_init();//电机结构体数据初始化

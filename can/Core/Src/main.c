@@ -62,16 +62,14 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-//const RC_ctrl_t *local_rc_ctrl;
-int set_speed=0;
+const RC_ctrl_t *local_rc_ctrl;
 
-unsigned int set_ecd=0;
 
-pid_type_def motor_pid_speed;//速度环
-float PID_speed[3]={4.7,0.3,0.5};
+pid_type_def motor_pid[2];//速度环
+float PID_speed[3]={2.7,0.3,0.5};
 
-pid_type_def motor_pid_ecd;//位置环
-float PID_ecd[3]={0.16,0,0.01};
+//pid_type_def motor_pid_ecd;//位置环
+//float PID_ecd[3]={0.16,0,0.01};
 
 const motor_measure_t* motor_data[3];
 /* USER CODE END 0 */
@@ -91,6 +89,7 @@ int main(void)
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
   HAL_Init();
+
   /* USER CODE BEGIN Init */
 
   /* USER CODE END Init */
@@ -107,15 +106,15 @@ int main(void)
   MX_DMA_Init();
   MX_CAN1_Init();
   MX_USART3_UART_Init();
+  MX_CAN2_Init();
   /* USER CODE BEGIN 2 */
-  PID_init(&motor_pid_speed,PID_POSITION,PID_speed,15000,2000);
-  PID_init(&motor_pid_ecd,PID_POSITION,PID_ecd,29000,1000);
+  PID_init(&motor_pid[0],PID_POSITION,PID_speed,16000,2000);
+  PID_init(&motor_pid[1],PID_POSITION,PID_speed,16000,2000);
   can_filter_init();
-//  remote_control_init();
-//  local_rc_ctrl=get_remote_control_point();
-  motor_data[0]=get_chassis_motor_measure_point(1);
-        set_speed=1000;
-//      set_speed=6790;
+  remote_control_init();
+  local_rc_ctrl=get_remote_control_point();
+  motor_data[0]=get_chassis_motor_measure_point(0);
+  motor_data[1]=get_chassis_motor_measure_point(1);
 
   /* USER CODE END 2 */
 
@@ -123,13 +122,12 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-//      if(local_rc_ctrl->rc.s[1]==0x01)//速度控制,speed
-//     {
-//      set_speed=(local_rc_ctrl->rc.ch[0])*2;
-
-      PID_calc(&motor_pid_speed, motor_data[0]->speed_rpm, set_speed);
-	  CAN_cmd_chassis(1000,1000,1000,1000);
-//     }
+      if(local_rc_ctrl->rc.s[1]==0x01)//速度控制,speed
+     {
+      PID_calc(&motor_pid[0], motor_data[0]->speed_rpm, 2000);
+      PID_calc(&motor_pid[1], motor_data[1]->speed_rpm, -2000);
+	  CAN_cmd_chassis(motor_pid[0].out,motor_pid[1].out,1000,1000);
+     }
 //      else if(local_rc_ctrl->rc.s[1]==0x02)//位置控制,position->speed
 //     {
 //         set_ecd=(unsigned int)(((double)(local_rc_ctrl->rc.ch[0]+661)/1323.6)*8191.0);
