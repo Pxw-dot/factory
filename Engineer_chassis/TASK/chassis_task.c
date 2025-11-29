@@ -49,11 +49,10 @@ void chassis_task(void const * argument)//烧录代码前要把轮子摆正，为了初始化航向
     fdcan1_filter_init();//fdcan1初始化
     fdcan2_filter_init();//fdcan2初始化
     fdcan3_filter_init();
-    for(uint8_t i=0;i<10;i++)
-    {
+    
     DJ_Motor_Enable(&DirectionTxFrame,CAN_GIMBAL_ALL_ID,0,0,0,0);
     osDelay(1);
-    }
+
 //   while(motor_yaw.ecd == 0)
 //	{
 //		osDelay(1);
@@ -83,7 +82,9 @@ void chassis_task(void const * argument)//烧录代码前要把轮子摆正，为了初始化航向
     chassis_init(&chassis_move);//底盘初始化
 /*......................................................................................................*/
     //判断底盘电机是否都在线
-    while (chassis_motor_detect())
+    DJ_Motor_Enable(&DirectionTxFrame,CAN_GIMBAL_ALL_ID,0,0,0,0);
+    DJ_Motor_Enable(&WheelTxFrame,CAN_GIMBAL_ALL_ID,0,0,0,0);
+    while(chassis_motor_detect())
     {
         vTaskDelay(1000);//保证全部初始化完毕
     }
@@ -97,10 +98,19 @@ void chassis_task(void const * argument)//烧录代码前要把轮子摆正，为了初始化航向
         //底盘控制量设置（设置遥控器输入控制量）
             chassis_set_contorl(&chassis_move);
 		//底盘控制
-			chassis_control_loop(&chassis_move);		
-
-       dm_motor_ctrl_send(&hfdcan2, &motor[MotorYaw]);
-       osDelay(1);
+			chassis_control_loop(&chassis_move);	
+               
+         if(toe_is_error(DBUS_TOE))
+         {
+             DJ_Motor_Enable(&DirectionTxFrame,CAN_GIMBAL_ALL_ID,0,0,0,0);
+             osDelay(1);
+             DJ_Motor_Enable(&WheelTxFrame,CAN_GIMBAL_ALL_ID,0,0,0,0);
+         }
+         
+       else
+        {
+            dm_motor_ctrl_send(&hfdcan2, &motor[MotorYaw]);
+            osDelay(1);
          DJ_Motor_Enable(&WheelTxFrame,CAN_CHASSIS_ALL_ID,
          chassis_move.chassis_drive_speed_pid[0].out,
          chassis_move.chassis_drive_speed_pid[1].out,
@@ -114,7 +124,7 @@ void chassis_task(void const * argument)//烧录代码前要把轮子摆正，为了初始化航向
          chassis_move.chassis_course_speed_pid[1].out,
          chassis_move.chassis_course_speed_pid[2].out,
          chassis_move.chassis_course_speed_pid[3].out);
-        
+       }
 	    osDelay(1);
     }
 }
@@ -227,7 +237,7 @@ static float dm_motor_angle_change(float init_theta,float theta)//计算达妙yaw_di
     else if(init_theta>=2*PI)
     {
         init_theta-=2*PI;
-        if(init_theta==2*PI)
+        if(init_theta<=2*PI)
         {init_theta-=2*PI;}
     }
     if(theta<0)
@@ -239,7 +249,7 @@ static float dm_motor_angle_change(float init_theta,float theta)//计算达妙yaw_di
     else if(theta>=2*PI)
     {
         theta-=2*PI;
-        if(theta==2*PI)
+        if(theta<=2*PI)
         {theta-=2*PI;}
     }
    diff=theta-init_theta;
