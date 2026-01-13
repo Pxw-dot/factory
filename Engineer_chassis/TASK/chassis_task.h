@@ -8,15 +8,22 @@
 #include "user_lib.h"
 #include "communicate_task.h"
 #define HALF_MAX_SPEED  1.80f
-#define MAX_SPEED				3.50f
+#define MAX_SPEED		3.50f
 
 /* --------------------------------------yaw轴-------------------------------------------------*/
 
-#define YAW_ANGLE_PID_KP                 1.2f
+#define YAW_ANGLE_PID_KP                 0.35f
 #define YAW_ANGLE_PID_KI                 0.0f
-#define YAW_ANGLE_PID_KD                 0.0f
-#define YAW_PID_MAX_OUT            3.50f //最大输出值
-#define YAW_PID_MAX_IOUT           0.0f //
+#define YAW_ANGLE_PID_KD                 0.03f
+#define YAW_PID_MAX_OUT            3.0f //最大输出值
+#define YAW_PID_MAX_IOUT           0.0f
+
+#define YAW_SPEED_PID_KP                 100.0f
+#define YAW_SPEED_PID_KI                 0.0f
+#define YAW_SPEED_PID_KD                 0.0f
+#define YAW_SPEED_PID_MAX_OUT            16384.0f //最大输出值
+#define YAW_SPEED_PID_MAX_IOUT           0
+
 /* --------------------------------------舵轮1-------------------------------------------------*/
 //驱动电机速度环
 #define DRIVE_MOTOR1_SPEED_PID_KP                 20000.0f //30000.0f
@@ -27,20 +34,20 @@
 
 
 //航向电机角度环
-#define COURSE_MOTOR4_ANGLE_PID_KP                 	6.0f//9.0f
-#define COURSE_MOTOR4_ANGLE_PID_KI                	1.0f
-#define COURSE_MOTOR4_ANGLE_PID_KD                 	0.0f
-#define COURSE_MOTOR4_ANGLE_PID_MAX_OUT							360.0f //最大输出角度
-#define COURSE_MOTOR4_ANGLE_PID_MAX_IOUT						2.0f			
+#define COURSE_MOTOR1_ANGLE_PID_KP                 	5.0f//9.0f
+#define COURSE_MOTOR1_ANGLE_PID_KI                	1.0f
+#define COURSE_MOTOR1_ANGLE_PID_KD                 	0.0f
+#define COURSE_MOTOR1_ANGLE_PID_MAX_OUT							360.0f //最大输出角度
+#define COURSE_MOTOR1_ANGLE_PID_MAX_IOUT						2.0f			
 
 
 
 //航向电机速度环
-#define COURSE_MOTOR4_SPEED_PID_KP                 	180.0f
-#define COURSE_MOTOR4_SPEED_PID_KI                	0.0f
-#define COURSE_MOTOR4_SPEED_PID_KD                 	0.0f
-#define COURSE_MOTOR4_SPEED_PID_MAX_OUT							16384.0f//最大输出速度   -30000  -   30000
-#define COURSE_MOTOR4_SPEED_PID_MAX_IOUT						0.0f			
+#define COURSE_MOTOR1_SPEED_PID_KP                 	110.0f
+#define COURSE_MOTOR1_SPEED_PID_KI                	0.0f
+#define COURSE_MOTOR1_SPEED_PID_KD                 	0.0f
+#define COURSE_MOTOR1_SPEED_PID_MAX_OUT							16384.0f//最大输出速度   -30000  -   30000
+#define COURSE_MOTOR1_SPEED_PID_MAX_IOUT						0.0f			
 
 /* --------------------------------------舵轮2-------------------------------------------------*/
 //驱动电机速度环
@@ -51,8 +58,8 @@
 #define DRIVE_MOTOR2_SPEED_PID_MAX_IOUT           0.0f //3000.0f //最大输出电流
 
 
-
-#define COURSE_MOTOR2_ANGLE_PID_KP                 	8.0f//8.0f//20
+//航向电机角度环
+#define COURSE_MOTOR2_ANGLE_PID_KP                 	5.0f//8.0f//20
 #define COURSE_MOTOR2_ANGLE_PID_KI                	1.0f
 #define COURSE_MOTOR2_ANGLE_PID_KD                 	0.0f
 #define COURSE_MOTOR2_ANGLE_PID_MAX_OUT							360.0f //最大输出角度
@@ -61,7 +68,7 @@
 
 
 //航向电机速度环
-#define COURSE_MOTOR2_SPEED_PID_KP                 	180.0f
+#define COURSE_MOTOR2_SPEED_PID_KP                 	110.0f
 #define COURSE_MOTOR2_SPEED_PID_KI                	0.0f
 #define COURSE_MOTOR2_SPEED_PID_KD                 	0.0f
 #define COURSE_MOTOR2_SPEED_PID_MAX_OUT							16384.0f//最大输出速度   -30000  -   30000
@@ -76,7 +83,7 @@
 
 
 //航向电机角度环
-#define COURSE_MOTOR3_ANGLE_PID_KP                 	6.0f//6.50f//35
+#define COURSE_MOTOR3_ANGLE_PID_KP                 	5.0f//6.50f//35
 #define COURSE_MOTOR3_ANGLE_PID_KI                	1.0f
 #define COURSE_MOTOR3_ANGLE_PID_KD                 	0.0f
 #define COURSE_MOTOR3_ANGLE_PID_MAX_OUT							360.0f //最大输出角度
@@ -85,7 +92,7 @@
 
 
 //航向电机速度环
-#define COURSE_MOTOR3_SPEED_PID_KP                 	165.0f
+#define COURSE_MOTOR3_SPEED_PID_KP                 	110.0f
 #define COURSE_MOTOR3_SPEED_PID_KI                	0.0f
 #define COURSE_MOTOR3_SPEED_PID_KD                 	0.0f
 #define COURSE_MOTOR3_SPEED_PID_MAX_OUT							16384.0f//最大输出速度   -30000  -   30000
@@ -100,20 +107,20 @@
 
 
 //航向电机角度环
-#define COURSE_MOTOR1_ANGLE_PID_KP                 	8.0f//9.0f//11
-#define COURSE_MOTOR1_ANGLE_PID_KI                	1.00f
-#define COURSE_MOTOR1_ANGLE_PID_KD                 	0.0f
-#define COURSE_MOTOR1_ANGLE_PID_MAX_OUT							360.0f //最大输出角度
-#define COURSE_MOTOR1_ANGLE_PID_MAX_IOUT						2.0f			
+#define COURSE_MOTOR4_ANGLE_PID_KP                 	5.0f//9.0f//11
+#define COURSE_MOTOR4_ANGLE_PID_KI                	1.00f
+#define COURSE_MOTOR4_ANGLE_PID_KD                 	0.0f
+#define COURSE_MOTOR4_ANGLE_PID_MAX_OUT							360.0f //最大输出角度
+#define COURSE_MOTOR4_ANGLE_PID_MAX_IOUT						2.0f			
 
 
 
 //航向电机速度环
-#define COURSE_MOTOR1_SPEED_PID_KP                 	180.0f
-#define COURSE_MOTOR1_SPEED_PID_KI                	0.0f
-#define COURSE_MOTOR1_SPEED_PID_KD                 	0.0f
-#define COURSE_MOTOR1_SPEED_PID_MAX_OUT							16384.0f//最大输出速度   -30000  -   30000
-#define COURSE_MOTOR1_SPEED_PID_MAX_IOUT						0.0f
+#define COURSE_MOTOR4_SPEED_PID_KP                 	110.0f
+#define COURSE_MOTOR4_SPEED_PID_KI                	0.0f
+#define COURSE_MOTOR4_SPEED_PID_KD                 	0.0f
+#define COURSE_MOTOR4_SPEED_PID_MAX_OUT							16384.0f//最大输出速度   -30000  -   30000
+#define COURSE_MOTOR4_SPEED_PID_MAX_IOUT						0.0f
 //时间常数，与滤波器的截止频率相关，越大，滤波效果越好
 #define CHASSIS_ACCEL_X_NUM 0.01666667//0.1666666667f
 #define CHASSIS_ACCEL_Y_NUM 0.01666667//0.1666666667f
@@ -207,7 +214,7 @@ typedef struct
   pid_type_def chassis_course_angle_pid[4];            //航向电机角度pid
   pid_type_def chassis_course_speed_pid[4];						 //航向电机速度pid	
   pid_type_def yaw_pid;
-//	pid_type_def GM6020_pid;
+  pid_type_def J8009P_pid;
 	
   first_order_filter_type_t chassis_cmd_slow_set_vx;  //一阶低通滤波减缓设定值
   first_order_filter_type_t chassis_cmd_slow_set_vy;  //一阶低通滤波减缓设定值
@@ -243,7 +250,6 @@ typedef struct
 	
 } chassis_move_t;
 
-
 void SearchMax(float *Max,float *Data);//找Data数组中的最大值
 static float Find_min_Angle(int16_t angle1,float angle2);
 static void chassis_init(chassis_move_t *init);
@@ -252,6 +258,5 @@ static void chassis_set_contorl(chassis_move_t *chassis_move_control);
 static void chassis_feedback_update(chassis_move_t *feedback_update);
 static void chassis_control_loop(chassis_move_t *chassis_move_control_loop);
 static float motor_ecd_to_angle_change(uint16_t ecd, uint16_t offset_ecd);
-static float dm_motor_angle_change(float init_theta,float theta);
 static void chassis_vector_to_agv_calculate(float wheel_angle[2],float wheel_speed[4],float vx_set,float vy_set,float wz_set);
 #endif

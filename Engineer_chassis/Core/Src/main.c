@@ -21,6 +21,7 @@
 #include "cmsis_os.h"
 #include "dma.h"
 #include "fdcan.h"
+#include "i2c.h"
 #include "memorymap.h"
 #include "spi.h"
 #include "usart.h"
@@ -102,6 +103,7 @@ int main(void)
   MX_FDCAN2_Init();
   MX_SPI2_Init();
   MX_FDCAN3_Init();
+  MX_I2C2_Init();
   /* USER CODE BEGIN 2 */
   BSP_USART_Init();//开启串口接收中断，接收遥控器数据
   /* USER CODE END 2 */

@@ -65,9 +65,11 @@ fdcan\chassis_task.o: ../user_driver/BMI088driver.h
 fdcan\chassis_task.o: ../algorithm/user_lib.h
 fdcan\chassis_task.o: ..\TASK\communicate_task.h
 fdcan\chassis_task.o: ../Core/Inc/dma.h
-fdcan\chassis_task.o: ../Core/Inc/usart.h
+fdcan\chassis_task.o: ../user_driver/iic_power.h
+fdcan\chassis_task.o: ../Core/Inc/i2c.h
 fdcan\chassis_task.o: ../user_driver/bsp_fdcan.h
 fdcan\chassis_task.o: ../user_driver/bsp_uart.h
+fdcan\chassis_task.o: ../Core/Inc/usart.h
 fdcan\chassis_task.o: ../Middlewares/ST/ARM/DSP/Inc/arm_math.h
 fdcan\chassis_task.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\float.h
 fdcan\chassis_task.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h

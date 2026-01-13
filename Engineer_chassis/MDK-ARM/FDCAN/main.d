@@ -53,6 +53,7 @@ fdcan\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h
 fdcan\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
 fdcan\main.o: ../Core/Inc/dma.h
 fdcan\main.o: ../Core/Inc/fdcan.h
+fdcan\main.o: ../Core/Inc/i2c.h
 fdcan\main.o: ../Core/Inc/memorymap.h
 fdcan\main.o: ../Core/Inc/spi.h
 fdcan\main.o: ../Core/Inc/usart.h

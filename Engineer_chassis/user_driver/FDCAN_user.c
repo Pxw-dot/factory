@@ -8,7 +8,7 @@ extern motor_t motor[num];
 //FDCAN_RxHeaderTypeDef pRxHeader;
 //uint8_t rx_data[8];
 
-motor_measure_t motor_drive[4],motor_course[4];//4个驱动电机，4个航向电机
+motor_measure_t motor_drive[4],motor_course[4],motor_yaw;//4个驱动电机，4个航向电机
 
 FDCAN_RxFrame_TypeDef FDCAN1_RxFrame;
 FDCAN_RxFrame_TypeDef FDCAN2_RxFrame;
@@ -86,7 +86,7 @@ void fdcan2_filter_init()
 
     HAL_FDCAN_ConfigFilter(&hfdcan2, &FDCAN2_FilterConfig); //将上述配置到CAN2
     HAL_FDCAN_ConfigGlobalFilter(&hfdcan2, FDCAN_REJECT, FDCAN_REJECT, FDCAN_FILTER_REMOTE, FDCAN_FILTER_REMOTE); //开启CAN2的全局过滤，就是开启过滤器
-    HAL_FDCAN_ActivateNotification(&hfdcan2, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0); //打开FIFO00区的新数据接收中断
+    HAL_FDCAN_ActivateNotification(&hfdcan2, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0); //打开FIFO0区的新数据接收中断
     HAL_FDCAN_Start(&hfdcan2); //使能CAN2
 }
 void fdcan3_filter_init()//在进行CAN双板通信时，两个板子要用一个电源供电，hfdcanx.Init.AutoRetransmission = ENABLE;
@@ -122,6 +122,25 @@ void DJ_Motor_Enable(FDCAN_TxFrame_TypeDef *TxFrame,uint32_t TxStdId,int16_t cur
   HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan,&TxFrame->Header,TxFrame->Data);
 }
 
+//一拖四模式，默认使能
+void dm_current_set(FDCAN_TxFrame_TypeDef *TxFrame,uint32_t TxStdId, int16_t current1,int16_t current2,int16_t current3,int16_t current4)
+{
+	TxFrame->Header.Identifier = TxStdId;//要自己赋值
+	
+	TxFrame->Data[0] = current1;
+	TxFrame->Data[1] = current1>>8;
+	
+	TxFrame->Data[2] = current2;
+	TxFrame->Data[3] = current2>>8;
+	
+	TxFrame->Data[4] = current3;
+	TxFrame->Data[5] = current3>>8;
+	
+	TxFrame->Data[6] = current4;
+	TxFrame->Data[7] = current4>>8;
+	
+	HAL_FDCAN_AddMessageToTxFifoQ(TxFrame->hcan,&TxFrame->Header,TxFrame->Data);
+}
 
 void FDCAN1_RxFifo0RxHandler(uint32_t *StdId,uint8_t Data[8])
 {
@@ -186,9 +205,9 @@ void FDCAN2_RxFifo0RxHandler(uint32_t *StdId,uint8_t Data[8])
             detect_hook(COURSE_MOTOR4_TOE);
             break;
 		}
-        case 0x11:
+        case CAN_8009_ID://0x301
 		{
-            dm_motor_fbdata(&motor[MotorYaw], Data);
+            dm_motor_1_to_4_fbdata(&motor_yaw, Data);
 			break;
 		}
         default:
@@ -201,6 +220,8 @@ void FDCAN3_RxFifo0RxHandler(uint32_t *StdId,uint8_t Data[8])
 {
     
 }
+
+
 void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 { 
   if(hfdcan==&hfdcan1)

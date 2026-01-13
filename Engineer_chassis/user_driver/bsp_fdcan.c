@@ -1,5 +1,6 @@
 //达妙电机can通信文件
 #include "bsp_fdcan.h"
+#include "FDCAN_user.h"
 #include "fdcan.h"
 #include "string.h"
 #include "stdbool.h"
@@ -154,6 +155,16 @@ void dm_motor_fbdata(motor_t *motor, uint8_t *rx_data)
     motor->para.Tcoil = (float)(rx_data[7]);
 }
 
+void dm_motor_1_to_4_fbdata(motor_measure_t*motor,uint8_t Data[8])
+{
+    motor->last_ecd = motor->ecd;
+    motor->ecd = (uint16_t)(Data[0] << 8 | Data[1]);
+    motor->speed_rpm = (uint16_t)(Data[2] << 8 | Data[3]);
+    motor->speed_rpm = (float)motor->speed_rpm/100.0f;
+    motor->given_current = (uint16_t)(Data[4] << 8 | Data[5]);  
+    motor->temperate = Data[6]; 
+}
+
 void enable_motor_mode(FDCAN_HandleTypeDef* hcan, uint16_t motor_id, uint16_t mode_id)
 {
 	uint8_t data[8];
@@ -169,6 +180,38 @@ void enable_motor_mode(FDCAN_HandleTypeDef* hcan, uint16_t motor_id, uint16_t mo
 	data[7] = 0xFC;
 	
 	fdcan2_send_data(hcan, id, data, 8);
+}
+void disable_motor_mode(FDCAN_HandleTypeDef* hcan, uint16_t motor_id, uint16_t mode_id)
+{
+    uint8_t data[8];
+    uint16_t id = motor_id + mode_id;
+    
+    data[0] = 0xFF;
+    data[1] = 0xFF;
+    data[2] = 0xFF;
+    data[3] = 0xFF;
+    data[4] = 0xFF;
+    data[5] = 0xFF;
+    data[6] = 0xFF;
+    data[7] = 0xFD;
+    
+    fdcan2_send_data(hcan, id, data, 8);
+}
+void save_pos_zero(FDCAN_HandleTypeDef* hcan, uint16_t motor_id, uint16_t mode_id)
+{
+        uint8_t data[8];
+        uint16_t id = motor_id + mode_id;
+        
+        data[0] = 0xFF;
+        data[1] = 0xFF;
+        data[2] = 0xFF;
+        data[3] = 0xFF;
+        data[4] = 0xFF;
+        data[5] = 0xFF;
+        data[6] = 0xFF;
+        data[7] = 0xFE;
+        
+        fdcan2_send_data(hcan, id, data, 8);
 }
 
 void dm_motor_enable(FDCAN_HandleTypeDef* hcan, motor_t *motor)
@@ -201,73 +244,73 @@ void dm_motor_init(void) {
 	motor[MotorYaw].id			  = 0x01;
 	motor[MotorYaw].mst_id		  = 0x11; 
 	motor[MotorYaw].tmp.read_flag = 1;
-	motor[MotorYaw].ctrl.mode	  = mit_mode;
+	motor[MotorYaw].ctrl.mode     = mit_mode;
 	motor[MotorYaw].ctrl.vel_set  = 0.0f;
 	motor[MotorYaw].ctrl.pos_set  = 0.0f;
 	motor[MotorYaw].ctrl.tor_set  = 0.0f;
 	motor[MotorYaw].ctrl.cur_set  = 0.0f;
 	motor[MotorYaw].ctrl.kp_set	  = 0.0f;
 	motor[MotorYaw].ctrl.kd_set	  = 0.0f;
-	motor[MotorYaw].tmp.PMAX	  = 12.5f;
-	motor[MotorYaw].tmp.VMAX	  = 280.0f;
-	motor[MotorYaw].tmp.TMAX	  = 1.0f;
+	motor[MotorYaw].tmp.PMAX	  = 12.56637f;
+	motor[MotorYaw].tmp.VMAX	  = 45.0f;
+	motor[MotorYaw].tmp.TMAX	  = 54.0f;
 
 	// 设置MotorJ0的电机信息
 	motor[MotorJ0].id			= 0x02;
 	motor[MotorJ0].mst_id		= 0x22; 
 	motor[MotorJ0].tmp.read_flag = 1;
-	motor[MotorJ0].ctrl.mode		= mit_mode;
+	motor[MotorJ0].ctrl.mode	= mit_mode;
 	motor[MotorJ0].ctrl.vel_set	= 0.0f;
 	motor[MotorJ0].ctrl.pos_set	= 0.0f;
 	motor[MotorJ0].ctrl.tor_set	= 0.0f;
 	motor[MotorJ0].ctrl.cur_set	= 0.0f;
 	motor[MotorJ0].ctrl.kp_set	= 0.0f;
 	motor[MotorJ0].ctrl.kd_set	= 0.0f;
-	motor[MotorJ0].tmp.PMAX		= 12.5f;
-	motor[MotorJ0].tmp.VMAX		= 280.0f;
-	motor[MotorJ0].tmp.TMAX		= 1.0f;
+	motor[MotorJ0].tmp.PMAX		= 12.56637f;
+	motor[MotorJ0].tmp.VMAX		= 45.0f;
+	motor[MotorJ0].tmp.TMAX		= 54.0f;
 	// 设置MotorJ1的电机信息	
 	motor[MotorJ1].id			= 0x03;
 	motor[MotorJ1].mst_id		= 0x33; 
 	motor[MotorJ1].tmp.read_flag = 1;
-	motor[MotorJ1].ctrl.mode		= mit_mode;
+	motor[MotorJ1].ctrl.mode	= mit_mode;
 	motor[MotorJ1].ctrl.vel_set	= 0.0f;
 	motor[MotorJ1].ctrl.pos_set	= 0.0f;
 	motor[MotorJ1].ctrl.tor_set	= 0.0f;
 	motor[MotorJ1].ctrl.cur_set	= 0.0f;
 	motor[MotorJ1].ctrl.kp_set	= 0.0f;
 	motor[MotorJ1].ctrl.kd_set	= 0.0f;
-	motor[MotorJ1].tmp.PMAX		= 12.5f;
-	motor[MotorJ1].tmp.VMAX		= 280.0f;
-	motor[MotorJ1].tmp.TMAX		= 1.0f;
+	motor[MotorJ1].tmp.PMAX		= 12.56637f;
+	motor[MotorJ1].tmp.VMAX		= 45.0f;
+	motor[MotorJ1].tmp.TMAX		= 54.0f;
 		// 设置MotorJ2的电机信息
 	motor[MotorJ2].id			= 0x04;
 	motor[MotorJ2].mst_id		= 0x44; 
 	motor[MotorJ2].tmp.read_flag = 1;
-	motor[MotorJ2].ctrl.mode		= mit_mode;
+	motor[MotorJ2].ctrl.mode	= mit_mode;
 	motor[MotorJ2].ctrl.vel_set	= 0.0f;
 	motor[MotorJ2].ctrl.pos_set	= 0.0f;
 	motor[MotorJ2].ctrl.tor_set	= 0.0f;
 	motor[MotorJ2].ctrl.cur_set	= 0.0f;
 	motor[MotorJ2].ctrl.kp_set	= 0.0f;
 	motor[MotorJ2].ctrl.kd_set	= 0.0f;
-	motor[MotorJ2].tmp.PMAX		= 12.5f;
-	motor[MotorJ2].tmp.VMAX		= 280.0f;
-	motor[MotorJ2].tmp.TMAX		= 1.0f;
+	motor[MotorJ2].tmp.PMAX		= 12.56637f;
+	motor[MotorJ2].tmp.VMAX		= 45.0f;
+	motor[MotorJ2].tmp.TMAX		= 54.0f;
 		// 设置MotorJ3的电机信息
 	motor[MotorJ3].id			= 0x05;
 	motor[MotorJ3].mst_id		= 0x55; 
 	motor[MotorJ3].tmp.read_flag = 1;
-	motor[MotorJ3].ctrl.mode		= mit_mode;
+	motor[MotorJ3].ctrl.mode	= mit_mode;
 	motor[MotorJ3].ctrl.vel_set	= 0.0f;
 	motor[MotorJ3].ctrl.pos_set	= 0.0f;
 	motor[MotorJ3].ctrl.tor_set	= 0.0f;
 	motor[MotorJ3].ctrl.cur_set	= 0.0f;
 	motor[MotorJ3].ctrl.kp_set	= 0.0f;
 	motor[MotorJ3].ctrl.kd_set	= 0.0f;
-	motor[MotorJ3].tmp.PMAX		= 12.5f;
-	motor[MotorJ3].tmp.VMAX		= 280.0f;
-	motor[MotorJ3].tmp.TMAX		= 1.0f;
+	motor[MotorJ3].tmp.PMAX		= 12.56637f;
+	motor[MotorJ3].tmp.VMAX		= 45.0f;
+	motor[MotorJ3].tmp.TMAX		= 54.0f;
 }
 void write_motor_data(uint16_t id, uint8_t rid, uint8_t d0, uint8_t d1, uint8_t d2, uint8_t d3)
 {

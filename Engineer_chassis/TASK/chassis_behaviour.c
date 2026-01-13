@@ -96,19 +96,19 @@ void chassis_behaviour_mode_set(chassis_move_t *chassis_move_mode)
 //        chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
 //    }
  
-	    if(chassis_move_mode->chassis_RC->rc.s[0]==3)
+	    if(chassis_move_mode->chassis_RC->rc.s[1]==3)
           {
               chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
           }
-		else if(chassis_move_mode->chassis_RC->rc.s[0]==1)
+		else if(chassis_move_mode->chassis_RC->rc.s[1]==1)
           {
               chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
           }
-        else if(chassis_move_mode->chassis_RC->rc.s[0]==0)
+        else if(chassis_move_mode->chassis_RC->rc.s[1]==2)
           {
               chassis_behaviour_mode = CHASSIS_ALONE;
           }
-        if(chassis_move_mode->chassis_RC->rc.s[1]==1)
+        if(chassis_move_mode->chassis_RC->rc.s[0]==1)
           {
               chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
           }

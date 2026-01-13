@@ -39,5 +39,6 @@ fdcan\bsp_fdcan.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi.h
 fdcan\bsp_fdcan.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi_ex.h
 fdcan\bsp_fdcan.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h
 fdcan\bsp_fdcan.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h
-fdcan\bsp_fdcan.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+fdcan\bsp_fdcan.o: ..\user_driver\FDCAN_user.h
 fdcan\bsp_fdcan.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+fdcan\bsp_fdcan.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

@@ -52,6 +52,7 @@ osThreadId chassisTaskHandle;
 osThreadId instaskHandle;
 osThreadId communicatetaskHandle;
 osThreadId Detect_taskHandle;
+osThreadId power_measureHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -63,6 +64,7 @@ extern void chassis_task(void const * argument);
 extern void INS_task(void const * argument);
 extern void communicate_task(void const * argument);
 extern void detect_task(void const * argument);
+extern void PowerMeasure_Task(void const * argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -128,6 +130,10 @@ void MX_FREERTOS_Init(void) {
   /* definition and creation of Detect_task */
   osThreadDef(Detect_task, detect_task, osPriorityNormal, 0, 128);
   Detect_taskHandle = osThreadCreate(osThread(Detect_task), NULL);
+
+  /* definition and creation of power_measure */
+  osThreadDef(power_measure, PowerMeasure_Task, osPriorityNormal, 0, 128);
+  power_measureHandle = osThreadCreate(osThread(power_measure), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */

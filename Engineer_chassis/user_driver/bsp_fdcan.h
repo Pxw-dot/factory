@@ -1,6 +1,7 @@
 #ifndef __BSP_FDCAN_H
 #define __BSP_FDCAN_H
 #include "fdcan.h"
+#include "FDCAN_user.h"
 #define CAN_CLASS   0    // æ≠µ‰CAN
 #define CAN_FD_BRS  1    // FDCAN
 
@@ -113,9 +114,9 @@ typedef enum
 {
     MotorYaw,
     MotorJ0,
-	  MotorJ1,
-	  MotorJ2,
-	  MotorJ3,
+	MotorJ1,
+	MotorJ2,
+	MotorJ3,
     num
 } motor_num;
 
@@ -143,5 +144,8 @@ void pos_ctrl(FDCAN_HandleTypeDef* hcan,uint16_t motor_id, float pos, float vel)
 void spd_ctrl(FDCAN_HandleTypeDef* hcan, uint16_t motor_id, float vel);
 void psi_ctrl(FDCAN_HandleTypeDef* hcan, uint16_t motor_id, float pos, float vel, float cur);
 void dm_motor_ctrl_send(FDCAN_HandleTypeDef* hcan, motor_t *motor);
+void disable_motor_mode(FDCAN_HandleTypeDef* hcan, uint16_t motor_id, uint16_t mode_id);
+void save_pos_zero(FDCAN_HandleTypeDef* hcan, uint16_t motor_id, uint16_t mode_id);
+void dm_motor_1_to_4_fbdata(motor_measure_t*motor,uint8_t Data[8]);
 #endif
 

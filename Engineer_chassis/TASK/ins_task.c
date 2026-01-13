@@ -10,7 +10,7 @@ float gyro_offset[3];
 void imu_offset_accquier(float cali_offset[3]);
 void imu_offset_remove(float gyro[3],float cali_offset[3]);
 void get_angle(float q[4], float *yaw, float *pitch, float *roll);
-
+static void imu_acc_calibrate(float acc[3]);
 
 
 void INS_task(void const * argument)
@@ -26,6 +26,7 @@ void INS_task(void const * argument)
   {
     BMI088_read(bmi088_real_data.gyro, bmi088_real_data.accel, &bmi088_real_data.temp);
     imu_offset_remove(bmi088_real_data.gyro,gyro_offset);
+    imu_acc_calibrate(bmi088_real_data.accel);
     MahonyAHRSupdateIMU(INS_quat,bmi088_real_data.gyro[0],bmi088_real_data.gyro[1],bmi088_real_data.gyro[2],bmi088_real_data.accel[0],bmi088_real_data.accel[1],bmi088_real_data.accel[2]);
 	get_angle(INS_quat, bmi088_real_data.INS_angle + INS_YAW_ADDRESS_OFFSET, bmi088_real_data.INS_angle + INS_PITCH_ADDRESS_OFFSET, bmi088_real_data.INS_angle + INS_ROLL_ADDRESS_OFFSET);
 		
@@ -76,6 +77,13 @@ void imu_offset_remove(float gyro[3],float cali_offset[3])
 	gyro[0] -= cali_offset[0];
 	gyro[1] -= cali_offset[1];
 	gyro[2] -= cali_offset[2];
+}
+
+static void imu_acc_calibrate(float acc[3])
+{
+    acc[0] = (acc[0] - OX) / FRX * 9.81;
+    acc[1] = (acc[1] - OY) / FRY * 9.81;
+    acc[2] = (acc[2] - OZ) / FRZ * 9.81;
 }
 
 float* get_INS_angle(uint8_t offset)
