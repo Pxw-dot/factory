@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "armtask.h": "c",
+        "bsp_fdcan.h": "c"
+    }
+}

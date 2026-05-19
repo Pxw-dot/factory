@@ -43,3 +43,4 @@ fdcan\fdcan_user.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\includ
 fdcan\fdcan_user.o: ..\user_driver\bsp_fdcan.h
 fdcan\fdcan_user.o: ../TASK/detect_task.h
 fdcan\fdcan_user.o: ../algorithm/struct_typedef.h
+fdcan\fdcan_user.o: ../algorithm/user_lib.h

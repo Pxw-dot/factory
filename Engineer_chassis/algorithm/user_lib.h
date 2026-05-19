@@ -19,6 +19,16 @@ typedef __packed struct
     fp32 frame_period; //滤波的时间间隔 单位 s
 } first_order_filter_type_t;
 
+#define FILTER_WINDOW_SIZE 5 // 中值滤波窗口大小，建议取5或7等奇数
+
+// 定义中值滤波器结构体
+typedef __packed struct 
+{
+    uint16_t buffer[FILTER_WINDOW_SIZE];
+    uint16_t sorted_buffer[FILTER_WINDOW_SIZE]; // 用于排序的临时数组
+    uint16_t index;
+    uint8_t N;
+} MedianFilter;
 
 //快速开方
 extern fp32 invSqrt(fp32 num);
@@ -53,6 +63,9 @@ float Angle_Limit (float angle ,float max);
 
 //求绝对值
 fp32 Math_Abs(fp32 x);
+//中值滤波
+void filter_init(MedianFilter* filter);
+uint16_t median_filter(MedianFilter* filter, uint16_t new_value);
 
 
 

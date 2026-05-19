@@ -1,0 +1,14 @@
+*** Using Compiler 'V5.06 update 7 (build 960)', folder: 'D:\STM32\Keil_v5\ARM\ARM_Compiler_5.06u7\Bin'
+Build target 'CtrBoard-H7_IMU'
+Note: source file '..\Algorithm\pid.c' - object file renamed from 'CtrBoard-H7_IMU\pid.o' to 'CtrBoard-H7_IMU\pid_1.o'.compiling bsp_fdcan.c...
+..\BSP\dm_motor_drv.h(209): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\BSP\bsp_fdcan.c: 1 warning, 0 errors
+compiling dm_motor_ctrl.c...
+..\BSP\dm_motor_drv.h(209): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\BSP\dm_motor_ctrl.c: 1 warning, 0 errors
+linking...
+Program Size: Code=27688 RO-data=980 RW-data=140 ZI-data=35460  
+"CtrBoard-H7_IMU\CtrBoard-H7_IMU.axf" - 0 Error(s), 2 Warning(s).
+Build Time Elapsed:  00:00:06

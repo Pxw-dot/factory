@@ -3,7 +3,7 @@
 #include "remote_control.h"
 extern chassis_move_t chassis_move;
 chassis_behaviour_e chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
-
+extern int16_t VX_R,VY_R,WZ_R,MoDe_R;
 /**
   * @brief          通过逻辑判断，赋值"chassis_behaviour_mode"成哪种模式
   * @param[in]      chassis_move_mode: 底盘数据
@@ -96,26 +96,30 @@ void chassis_behaviour_mode_set(chassis_move_t *chassis_move_mode)
 //        chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
 //    }
  
-	    if(chassis_move_mode->chassis_RC->rc.s[1]==3)
+//	    if(chassis_move_mode->chassis_RC->rc.s[1]==3)//左中，正常行驶
+        if(MoDe_R==1)
           {
               chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
+//              chassis_behaviour_mode = CHASSIS_ALONE;
           }
-		else if(chassis_move_mode->chassis_RC->rc.s[1]==1)
+//		else if(chassis_move_mode->chassis_RC->rc.s[1]==1)//左上，小陀螺
+//          {
+//              chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
+//          }
+        else if(MoDe_R==2)//左下，以云台方向为正向行进
           {
-              chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
+//              chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;//小陀螺
+//              chassis_behaviour_mode = CHASSIS_ALONE;
+              chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
           }
-        else if(chassis_move_mode->chassis_RC->rc.s[1]==2)
-          {
-              chassis_behaviour_mode = CHASSIS_ALONE;
-          }
-        if(chassis_move_mode->chassis_RC->rc.s[0]==1)
-          {
-              chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
-          }
+//        if(chassis_move_mode->chassis_RC->rc.s[0]==1)//右上
+//          {
+//              chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
+//          }
 		//底盘无力
     if (chassis_behaviour_mode == CHASSIS_ZERO_FORCE)
     {
-        chassis_move_mode->chassis_mode = CHASSIS_VECTOR_ZERO_FORCE; 
+        chassis_move_mode->chassis_mode = CHASSIS_VECTOR_ZERO_FORCE;
     }
 		//小陀螺不跟随云台
 		else if(chassis_behaviour_mode == CHASSIS_TOP_FOLLOW_GIMBAL_YAW)
@@ -149,9 +153,9 @@ void chassis_rc_to_control_vector(float *vx_set, float *vy_set, float *wz_set, c
 	float final_vx=0,final_vy=0,final_wz=0;
 	
   //死区限制，因为遥控器可能存在差异 摇杆在中间，其值不为0
-  rc_deadband_limit(chassis_move_rc_to_vector->chassis_RC->rc.ch[CHASSIS_X_CHANNEL], vx_channel, CHASSIS_RC_DEADLINE);
-  rc_deadband_limit(chassis_move_rc_to_vector->chassis_RC->rc.ch[CHASSIS_Y_CHANNEL], vy_channel, CHASSIS_RC_DEADLINE);
-  rc_deadband_limit(chassis_move_rc_to_vector->chassis_RC->rc.ch[CHASSIS_W_CHANNEL], wz_channel, CHASSIS_RC_DEADLINE);
+  rc_deadband_limit(VX_R, vx_channel, CHASSIS_RC_DEADLINE);
+  rc_deadband_limit(VY_R, vy_channel, CHASSIS_RC_DEADLINE);
+  rc_deadband_limit(WZ_R, wz_channel, CHASSIS_RC_DEADLINE);
 //  rc_deadband_limit(chassis_move_rc_to_vector->get_gimbal_data->rc_data.vx_set, vx_channel, CHASSIS_RC_DEADLINE);
 //  rc_deadband_limit(chassis_move_rc_to_vector->get_gimbal_data->rc_data.vy_set, vy_channel, CHASSIS_RC_DEADLINE);
 //  rc_deadband_limit(chassis_move_rc_to_vector->get_gimbal_data->rc_data.wz_set, wz_channel, CHASSIS_RC_DEADLINE);

@@ -5,7 +5,7 @@
 
 void chassis_power_control_fun(chassis_move_t *chassis_power_control)
 {
-	float chassis_max_power = 119.0f;
+	float chassis_max_power = 115.0f;
 	float initial_give_3508_power[4]; // initial power from PID calculation
     float initial_give_6020_power[4];
 	float initial_total_power = 0.0f;
@@ -18,8 +18,8 @@ void chassis_power_control_fun(chassis_move_t *chassis_power_control)
 	float constant = 4.081f;
 //6020
     float Ct=1.42074505071e-5f;
-    float A;
-    float K2;
+    float A=1.318e-07;
+    float K2=1.722e-07;
     float Constant=1.12915f;
 
 	for (uint8_t i = 0; i < 4; i++) // first get all the initial motor power and total motor power

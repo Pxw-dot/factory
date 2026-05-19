@@ -38,6 +38,7 @@ fdcan\pid.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi_ex.h
 fdcan\pid.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h
 fdcan\pid.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h
 fdcan\pid.o: ../Core/Inc/main.h
+fdcan\pid.o: ..\algorithm\struct_typedef.h
 fdcan\pid.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/freertos.h
 fdcan\pid.o: ../Core/Inc/FreeRTOSConfig.h
 fdcan\pid.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
@@ -49,4 +50,3 @@ fdcan\pid.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
 fdcan\pid.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
 fdcan\pid.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 fdcan\pid.o: ..\algorithm\user_lib.h
-fdcan\pid.o: ..\algorithm\struct_typedef.h

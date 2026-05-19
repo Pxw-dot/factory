@@ -32,6 +32,7 @@
 #include "FDCAN_user.h"
 #include "remote_control.h"
 #include "bsp_uart.h"
+#include "user_lib.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -52,7 +53,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+extern MedianFilter filter_6020[4],filter_8009;
 
 /* USER CODE END PV */
 
@@ -106,6 +107,11 @@ int main(void)
   MX_I2C2_Init();
   /* USER CODE BEGIN 2 */
   BSP_USART_Init();//开启串口接收中断，接收遥控器数据
+  filter_init(&filter_8009);
+  for(uint8_t i=0;i<4;i++)
+  {
+      filter_init(&filter_6020[i]);
+  }
   /* USER CODE END 2 */
 
   /* Call init function for freertos objects (in cmsis_os2.c) */

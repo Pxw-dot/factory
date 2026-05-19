@@ -12,17 +12,17 @@
 
 /* --------------------------------------yaw轴-------------------------------------------------*/
 
-#define YAW_ANGLE_PID_KP                 0.35f
-#define YAW_ANGLE_PID_KI                 0.0f
-#define YAW_ANGLE_PID_KD                 0.03f
-#define YAW_PID_MAX_OUT            3.0f //最大输出值
-#define YAW_PID_MAX_IOUT           0.0f
+#define YAW_ANGLE_PID_KP                 30.0f
+#define YAW_ANGLE_PID_KI                 0.05f
+#define YAW_ANGLE_PID_KD                 15.0f
+#define YAW_PID_MAX_OUT            7.0f //最大输出值
+#define YAW_PID_MAX_IOUT           0.5f
 
 #define YAW_SPEED_PID_KP                 100.0f
-#define YAW_SPEED_PID_KI                 0.0f
+#define YAW_SPEED_PID_KI                 1.0f
 #define YAW_SPEED_PID_KD                 0.0f
-#define YAW_SPEED_PID_MAX_OUT            16384.0f //最大输出值
-#define YAW_SPEED_PID_MAX_IOUT           0
+#define YAW_SPEED_PID_MAX_OUT            10000.0f //最大输出值
+#define YAW_SPEED_PID_MAX_IOUT           100.0f
 
 /* --------------------------------------舵轮1-------------------------------------------------*/
 //驱动电机速度环
@@ -34,20 +34,20 @@
 
 
 //航向电机角度环
-#define COURSE_MOTOR1_ANGLE_PID_KP                 	5.0f//9.0f
-#define COURSE_MOTOR1_ANGLE_PID_KI                	1.0f
-#define COURSE_MOTOR1_ANGLE_PID_KD                 	0.0f
-#define COURSE_MOTOR1_ANGLE_PID_MAX_OUT							360.0f //最大输出角度
+#define COURSE_MOTOR1_ANGLE_PID_KP                 	7.0f//9.0f
+#define COURSE_MOTOR1_ANGLE_PID_KI                	0.07f
+#define COURSE_MOTOR1_ANGLE_PID_KD                 	3.5f
+#define COURSE_MOTOR1_ANGLE_PID_MAX_OUT							358.0f //最大输出角度
 #define COURSE_MOTOR1_ANGLE_PID_MAX_IOUT						2.0f			
 
 
 
 //航向电机速度环
-#define COURSE_MOTOR1_SPEED_PID_KP                 	110.0f
-#define COURSE_MOTOR1_SPEED_PID_KI                	0.0f
+#define COURSE_MOTOR1_SPEED_PID_KP                 	100.0f
+#define COURSE_MOTOR1_SPEED_PID_KI                	1.0f
 #define COURSE_MOTOR1_SPEED_PID_KD                 	0.0f
-#define COURSE_MOTOR1_SPEED_PID_MAX_OUT							16384.0f//最大输出速度   -30000  -   30000
-#define COURSE_MOTOR1_SPEED_PID_MAX_IOUT						0.0f			
+#define COURSE_MOTOR1_SPEED_PID_MAX_OUT							15000.0f//最大输出速度   -30000  -   30000
+#define COURSE_MOTOR1_SPEED_PID_MAX_IOUT						1000.0f			
 
 /* --------------------------------------舵轮2-------------------------------------------------*/
 //驱动电机速度环
@@ -59,20 +59,20 @@
 
 
 //航向电机角度环
-#define COURSE_MOTOR2_ANGLE_PID_KP                 	5.0f//8.0f//20
-#define COURSE_MOTOR2_ANGLE_PID_KI                	1.0f
-#define COURSE_MOTOR2_ANGLE_PID_KD                 	0.0f
-#define COURSE_MOTOR2_ANGLE_PID_MAX_OUT							360.0f //最大输出角度
+#define COURSE_MOTOR2_ANGLE_PID_KP                 	7.0f//8.0f//20
+#define COURSE_MOTOR2_ANGLE_PID_KI                	0.07f
+#define COURSE_MOTOR2_ANGLE_PID_KD                 	3.5f
+#define COURSE_MOTOR2_ANGLE_PID_MAX_OUT							358.0f //最大输出角度
 #define COURSE_MOTOR2_ANGLE_PID_MAX_IOUT						2.0f			
 
 
 
 //航向电机速度环
-#define COURSE_MOTOR2_SPEED_PID_KP                 	110.0f
-#define COURSE_MOTOR2_SPEED_PID_KI                	0.0f
+#define COURSE_MOTOR2_SPEED_PID_KP                 	100.0f
+#define COURSE_MOTOR2_SPEED_PID_KI                	1.0f
 #define COURSE_MOTOR2_SPEED_PID_KD                 	0.0f
-#define COURSE_MOTOR2_SPEED_PID_MAX_OUT							16384.0f//最大输出速度   -30000  -   30000
-#define COURSE_MOTOR2_SPEED_PID_MAX_IOUT						0.0f		
+#define COURSE_MOTOR2_SPEED_PID_MAX_OUT							15000.0f//最大输出速度   -30000  -   30000
+#define COURSE_MOTOR2_SPEED_PID_MAX_IOUT						1000.0f		
 /* --------------------------------------舵轮3-------------------------------------------------*/
 //驱动电机速度环
 #define DRIVE_MOTOR3_SPEED_PID_KP                 20000.0f //30000.0f
@@ -83,20 +83,20 @@
 
 
 //航向电机角度环
-#define COURSE_MOTOR3_ANGLE_PID_KP                 	5.0f//6.50f//35
-#define COURSE_MOTOR3_ANGLE_PID_KI                	1.0f
-#define COURSE_MOTOR3_ANGLE_PID_KD                 	0.0f
-#define COURSE_MOTOR3_ANGLE_PID_MAX_OUT							360.0f //最大输出角度
-#define COURSE_MOTOR3_ANGLE_PID_MAX_IOUT						1.0f			
+#define COURSE_MOTOR3_ANGLE_PID_KP                 	7.0f//6.50f//35
+#define COURSE_MOTOR3_ANGLE_PID_KI                	0.07f
+#define COURSE_MOTOR3_ANGLE_PID_KD                 	3.5f
+#define COURSE_MOTOR3_ANGLE_PID_MAX_OUT							358.0f //最大输出角度
+#define COURSE_MOTOR3_ANGLE_PID_MAX_IOUT						2.0f			
 
 
 
 //航向电机速度环
-#define COURSE_MOTOR3_SPEED_PID_KP                 	110.0f
-#define COURSE_MOTOR3_SPEED_PID_KI                	0.0f
+#define COURSE_MOTOR3_SPEED_PID_KP                 	100.0f
+#define COURSE_MOTOR3_SPEED_PID_KI                	1.0f
 #define COURSE_MOTOR3_SPEED_PID_KD                 	0.0f
-#define COURSE_MOTOR3_SPEED_PID_MAX_OUT							16384.0f//最大输出速度   -30000  -   30000
-#define COURSE_MOTOR3_SPEED_PID_MAX_IOUT						0.0f		
+#define COURSE_MOTOR3_SPEED_PID_MAX_OUT							15000.0f//最大输出速度   -30000  -   30000
+#define COURSE_MOTOR3_SPEED_PID_MAX_IOUT						1000.0f		
 /* --------------------------------------舵轮4-------------------------------------------------*/
 //驱动电机速度环
 #define DRIVE_MOTOR4_SPEED_PID_KP                 20000.0f //30000.0f
@@ -107,20 +107,20 @@
 
 
 //航向电机角度环
-#define COURSE_MOTOR4_ANGLE_PID_KP                 	5.0f//9.0f//11
-#define COURSE_MOTOR4_ANGLE_PID_KI                	1.00f
-#define COURSE_MOTOR4_ANGLE_PID_KD                 	0.0f
-#define COURSE_MOTOR4_ANGLE_PID_MAX_OUT							360.0f //最大输出角度
+#define COURSE_MOTOR4_ANGLE_PID_KP                 	7.0f
+#define COURSE_MOTOR4_ANGLE_PID_KI                	0.07f
+#define COURSE_MOTOR4_ANGLE_PID_KD                 	3.5f
+#define COURSE_MOTOR4_ANGLE_PID_MAX_OUT							358.0f //最大输出角度
 #define COURSE_MOTOR4_ANGLE_PID_MAX_IOUT						2.0f			
 
 
 
 //航向电机速度环
-#define COURSE_MOTOR4_SPEED_PID_KP                 	110.0f
-#define COURSE_MOTOR4_SPEED_PID_KI                	0.0f
+#define COURSE_MOTOR4_SPEED_PID_KP                 	100.0f
+#define COURSE_MOTOR4_SPEED_PID_KI                	1.0f
 #define COURSE_MOTOR4_SPEED_PID_KD                 	0.0f
-#define COURSE_MOTOR4_SPEED_PID_MAX_OUT							16384.0f//最大输出速度   -30000  -   30000
-#define COURSE_MOTOR4_SPEED_PID_MAX_IOUT						0.0f
+#define COURSE_MOTOR4_SPEED_PID_MAX_OUT							15000.0f//最大输出速度   -30000  -   30000
+#define COURSE_MOTOR4_SPEED_PID_MAX_IOUT						1000.0f
 //时间常数，与滤波器的截止频率相关，越大，滤波效果越好
 #define CHASSIS_ACCEL_X_NUM 0.01666667//0.1666666667f
 #define CHASSIS_ACCEL_Y_NUM 0.01666667//0.1666666667f

@@ -38,7 +38,7 @@
 
 
 static void Block_PID_ErrorHandle(pid_type_def *pid);
-
+static fp32 Ecd_0(fp32 ecd, fp32 offset_ecd, fp32 ecd_range);
 
 void PID_init(pid_type_def *pid,uint8_t data_mode, const float PID[3], float max_out, float max_iout,uint8_t function)
 {
@@ -72,7 +72,7 @@ void PID_init(pid_type_def *pid,uint8_t data_mode, const float PID[3], float max
 /*对误差加了低通滤波*/
 float PID_calc(pid_type_def *pid, float ref, float set)
 {
-	float a=0.5;
+	float a=0.5f;
     if (pid == NULL)
     {
         return 0.0f;
@@ -91,7 +91,7 @@ float PID_calc(pid_type_def *pid, float ref, float set)
     pid->error[1] = pid->error[0];
     pid->set = set;//目标值
     pid->fdb = ref;//返回值
-    pid->error[0] = a*pid->error[1]+(1-a)*(set - ref);//本次误差
+    pid->error[0] = a*pid->error[1]+(1.0f-a)*(set - ref);//本次误差
 		
 		if(pid->data_mode == DATA_GYRO)
 	{
@@ -211,7 +211,50 @@ static fp32 ecd_zero(uint16_t ecd, uint16_t offset_ecd, uint16_t ecd_range)
 		return relative_ecd;
 }
 
+fp32 PID_calc_Ecd(pid_type_def *pid, fp32 ref, fp32 set, fp32 ecd_range)
+{
+    if (pid == NULL)
+    {
+        return 0.0f;
+    }
 
+    pid->error[2] = pid->error[1];
+    pid->error[1] = pid->error[0];
+    pid->set = set;
+    pid->fdb = ref;
+		//过零处理
+    pid->error[0] = Ecd_0(set, ref, ecd_range);
+			
+
+        pid->Pout = pid->Kp * pid->error[0];
+        pid->Iout += pid->Ki * pid->error[0];
+        pid->Dbuf[2] = pid->Dbuf[1];
+        pid->Dbuf[1] = pid->Dbuf[0];
+        pid->Dbuf[0] = (pid->error[0] - pid->error[1]);
+        pid->Dout = pid->Kd * pid->Dbuf[0];
+        LimitMax(pid->Iout, pid->max_iout);
+        pid->out = pid->Pout + pid->Iout + pid->Dout;
+        LimitMax(pid->out, pid->max_out);
+    
+
+    return pid->out;
+}
+static fp32 Ecd_0(fp32 ecd, fp32 offset_ecd, fp32 ecd_range)
+{
+		fp32 relative_ecd = ecd - offset_ecd;//目标-当前
+		fp32 half_ecd_range = ecd_range / 2.0f;
+	
+		if(relative_ecd > half_ecd_range)
+		{
+					relative_ecd -= ecd_range;
+		}
+		if(relative_ecd < - half_ecd_range)
+		{
+					relative_ecd += ecd_range;
+		}
+
+		return relative_ecd;
+}
 
 //前馈PID
 float K_FF_Cal(pid_type_def *pid, float ref, float set)

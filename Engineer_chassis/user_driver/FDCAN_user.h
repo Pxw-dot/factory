@@ -58,6 +58,7 @@ typedef struct
 {
     uint16_t ecd;				//转子机械角度0-8191
     int16_t speed_rpm;			//转子转速
+    int16_t last_speed_rpm;
     int16_t given_current;		//电流值-16384-16384
     uint8_t temperate;			
     int16_t last_ecd;

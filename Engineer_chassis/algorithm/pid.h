@@ -2,7 +2,7 @@
 #define PID_H
 #include "stm32h7xx_hal.h"
 #include "main.h"
-
+#include "struct_typedef.h"
 typedef enum errorType_e
 {
     PID_ERROR_NONE = 0x00U,
@@ -127,7 +127,7 @@ extern float PID_calc(pid_type_def *pid, float ref, float set);
 
 extern void PID_clear(pid_type_def *pid);
 
-
+fp32 PID_calc_Ecd(pid_type_def *pid, fp32 ref, fp32 set, fp32 ecd_range);
 float PID_Calc_Ecd(pid_type_def *pid, float ref, float set,uint16_t ecd_range);
 static float ecd_zero(uint16_t ecd, uint16_t offset_ecd, uint16_t ecd_range);
 void K_FF_init(pid_type_def *pid,const float PID[3], float max_out, float max_iout,float K_ff_static,float K_ff_dynamic,uint8_t function);

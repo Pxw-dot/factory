@@ -1,0 +1,12 @@
+ctrboard-h7_imu\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/port.c
+ctrboard-h7_imu\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+ctrboard-h7_imu\port.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+ctrboard-h7_imu\port.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+ctrboard-h7_imu\port.o: ../Core/Inc/FreeRTOSConfig.h
+ctrboard-h7_imu\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+ctrboard-h7_imu\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+ctrboard-h7_imu\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+ctrboard-h7_imu\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
+ctrboard-h7_imu\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+ctrboard-h7_imu\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+ctrboard-h7_imu\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h

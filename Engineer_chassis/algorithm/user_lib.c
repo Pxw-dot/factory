@@ -216,3 +216,45 @@ fp32 Math_Abs(fp32 x)
     return ((x > 0) ? x : -x);
 }
 
+// 初始化中值滤波器
+void filter_init(MedianFilter* filter) 
+{
+    for(uint8_t i = 0; i < FILTER_WINDOW_SIZE; i++) 
+    {
+        filter->buffer[i] = 0;
+    }
+    filter->index = 0;
+    filter->N = 0;
+}
+// 中值滤波函数
+uint16_t median_filter(MedianFilter* filter, uint16_t new_value) 
+{
+    // 更新缓冲区
+    filter->buffer[filter->index] = new_value;
+    filter->index = (filter->index + 1) % FILTER_WINDOW_SIZE;
+    
+    if(filter->N!=FILTER_WINDOW_SIZE)
+    {return new_value;}
+    
+    // 复制到临时数组并排序
+    for(uint16_t i = 0; i < FILTER_WINDOW_SIZE; i++) {
+        filter->sorted_buffer[i] = filter->buffer[i];
+    }
+    
+    // 冒泡排序
+    for(uint16_t i = 0; i < FILTER_WINDOW_SIZE-1; i++) 
+    {
+        for(uint16_t j = i+1; j < FILTER_WINDOW_SIZE; j++) 
+        {
+            if(filter->sorted_buffer[i] > filter->sorted_buffer[j]) 
+            {
+                uint16_t temp = filter->sorted_buffer[i];
+                filter->sorted_buffer[i] = filter->sorted_buffer[j];
+                filter->sorted_buffer[j] = temp;
+            }
+        }
+    }
+    // 返回中值
+    return filter->sorted_buffer[FILTER_WINDOW_SIZE / 2];
+}
+

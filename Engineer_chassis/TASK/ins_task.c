@@ -54,7 +54,7 @@ void get_angle(float q[4], float *yaw, float *pitch, float *roll)
 
 void imu_offset_accquier(float cali_offset[3])
 {
-	uint16_t sap_num = 20000;//25000
+	uint16_t sap_num = 3000;//25000
 
 	cali_offset[0]=0;
 	cali_offset[1]=0;
@@ -66,6 +66,7 @@ void imu_offset_accquier(float cali_offset[3])
 		cali_offset[0] += bmi088_real_data.gyro[0];
 		cali_offset[1] += bmi088_real_data.gyro[1];
 		cali_offset[2] += bmi088_real_data.gyro[2];
+        osDelay(1);
 	}
 	cali_offset[0] /= sap_num;
 	cali_offset[1] /= sap_num;

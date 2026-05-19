@@ -65,3 +65,5 @@ fdcan\main.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdl
 fdcan\main.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
 fdcan\main.o: C:\Users\13808\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 fdcan\main.o: ../user_driver/bsp_uart.h
+fdcan\main.o: ../algorithm/user_lib.h
+fdcan\main.o: ../algorithm/struct_typedef.h

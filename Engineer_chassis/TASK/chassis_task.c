@@ -18,7 +18,7 @@
 #include "chassis_power_contrl.h"
 #include "detect_task.h"
 
-#define CHASSIS_POWER_CONTROL 0
+#define CHASSIS_POWER_CONTROL 1
 
 extern motor_measure_t motor_drive[4],motor_course[4],motor_yaw;//4个驱动电机，4个航向电机
 
@@ -26,11 +26,12 @@ extern FDCAN_TxFrame_TypeDef WheelTxFrame;
 extern FDCAN_TxFrame_TypeDef DirectionTxFrame;
 extern motor_t motor[num];//达妙电机
 extern Remote_Info_Typedef remote_ctrl_t;
+extern int16_t VX_R,VY_R,WZ_R,MoDe_R;
 
-float INIT_ECD[5] = {1263.0f,7415.0f,1221.0f,6927.0f,6431.0f};
-float yaw_diff=0;
+float INIT_ECD[5] = {5377.0f,3365.0f,5373.0f,6842.0f,2917.0f};
+float yaw_diff=0.0f;
 uint8_t Dir = 0;
-float yaw_speed=0.0f;
+float yaw_speed=0.0f,theta_yaw=0.0f,set_yaw=0.0f;
 
 //int16_t fric[4]={643,1305,950,680};
 
@@ -75,7 +76,7 @@ void chassis_task(void const * argument)//烧录代码前要把轮子摆正，为了初始化航向
 //    {
 //        vTaskDelay(1000);//保证全部初始化完毕
 //    }
-    //试试把CAN2改成fifo1
+
     while(1)
     {
         //底盘控制模式选择
@@ -87,7 +88,7 @@ void chassis_task(void const * argument)//烧录代码前要把轮子摆正，为了初始化航向
 		//底盘控制
 			chassis_control_loop(&chassis_move);
                
-         if(toe_is_error(DBUS_TOE))
+         if(MoDe_R==0)
          {
              DJ_Motor_Enable(&DirectionTxFrame,CAN_GIMBAL_ALL_ID,0,0,0,0);
              osDelay(1);
@@ -113,7 +114,7 @@ void chassis_task(void const * argument)//烧录代码前要把轮子摆正，为了初始化航向
          chassis_move.chassis_drive_speed_pid[3].out);
          osDelay(1);
          dm_current_set(&DirectionTxFrame,CAN_DM_ID,chassis_move.J8009P_pid.out,0,0,0);
-//         dm_current_set(&DirectionTxFrame,CAN_DM_ID,0,0,0,0);
+//        dm_current_set(&DirectionTxFrame,CAN_DM_ID,0,0,0,0);
        }
 	    osDelay(1);
     }
@@ -290,7 +291,7 @@ static void chassis_set_contorl(chassis_move_t *chassis_move_control)
 			 chassis_move_control->vy_set = vy_set * cos(yaw_diff) -vx_set * sin(yaw_diff);
 			
 			if(Dir)
-			{	
+			{
 				if(OPEN_SUPERPOWER)
 				{
 					RotateGrade = 1;
@@ -318,11 +319,11 @@ static void chassis_set_contorl(chassis_move_t *chassis_move_control)
 				else
 				{
 					RotateGrade = 0;
-					chassis_move_control->wz_set = -1.3;
+					chassis_move_control->wz_set = -1.3f;
 				}
 			}
-            yaw_speed = 4.0f*chassis_move_control->wz_set;
-
+            PID_calc_Ecd(&chassis_move_control->yaw_pid,yaw_diff,yaw_diff,2*PI);
+            yaw_speed = -1.1148f*chassis_move_control->chassis_bmi088_data->gyro[2]+chassis_move_control->yaw_pid.out;
 			chassis_move_control->wz_set = fp32_constrain(chassis_move_control->wz_set, chassis_move_control->wz_min_speed, chassis_move_control->wz_max_speed);
 			chassis_move_control->vx_set = fp32_constrain(chassis_move_control->vx_set, chassis_move_control->vx_min_speed, chassis_move_control->vx_max_speed);
 			chassis_move_control->vy_set = fp32_constrain(chassis_move_control->vy_set, chassis_move_control->vy_min_speed, chassis_move_control->vy_max_speed);
@@ -334,7 +335,7 @@ static void chassis_set_contorl(chassis_move_t *chassis_move_control)
              chassis_move_control->wz_set = wz_set;
 			 chassis_move_control->vx_set = vx_set;
 			 chassis_move_control->vy_set = vy_set;
-             PID_calc(&chassis_move_control->yaw_pid,yaw_diff,0);
+             PID_calc_Ecd(&chassis_move_control->yaw_pid,yaw_diff,0.0f,2*PI);
              yaw_speed = -chassis_move_control->yaw_pid.out;
              chassis_move_control->wz_set = fp32_constrain(chassis_move_control->wz_set, chassis_move_control->wz_min_speed, chassis_move_control->wz_max_speed);
 			 chassis_move_control->vx_set = fp32_constrain(chassis_move_control->vx_set, chassis_move_control->vx_min_speed, chassis_move_control->vx_max_speed);
@@ -343,10 +344,19 @@ static void chassis_set_contorl(chassis_move_t *chassis_move_control)
 		//底盘不跟随
 	else if(chassis_move_control->chassis_mode == CHASSIS_VECTOR_ALONE)
 	{
-            yaw_speed=chassis_move_control->chassis_RC->rc.ch[1]*5.2f/660.0f;
+//            theta_yaw+=chassis_move_control->chassis_RC->rc.ch[1]*0.01f/660.0f;
+//            theta_yaw=theta_yaw>3.14f?3.14f:(theta_yaw<-3.14f?-3.14f:theta_yaw);
+//            PID_calc(&chassis_move_control->yaw_pid,yaw_diff,theta_yaw);
+//            yaw_speed=-chassis_move_control->yaw_pid.out;
+             PID_calc_Ecd(&chassis_move_control->yaw_pid,yaw_diff,0.0f,2*PI);
+             yaw_speed = -chassis_move_control->yaw_pid.out;
+        
 			chassis_move_control->vx_set = vy_set * sin(yaw_diff) + vx_set * cos(yaw_diff);
 			chassis_move_control->vy_set = vy_set * cos(yaw_diff) - vx_set * sin(yaw_diff);
-			chassis_move_control->wz_set = wz_set;
+        if(yaw_diff>=-0.18f&&yaw_diff<=0.18f)
+        {chassis_move_control->wz_set = wz_set;}
+        else
+        {chassis_move_control->wz_set = -2.0f*chassis_move_control->yaw_pid.out+wz_set;}
         
             chassis_move_control->wz_set = fp32_constrain(chassis_move_control->wz_set, chassis_move_control->wz_min_speed, chassis_move_control->wz_max_speed);
 			chassis_move_control->vx_set = fp32_constrain(chassis_move_control->vx_set, chassis_move_control->vx_min_speed, chassis_move_control->vx_max_speed);
@@ -401,12 +411,12 @@ static void chassis_vector_to_agv_calculate(float wheel_angle[4],float wheel_spe
 		wheel_speed[0] = drct[0]*sqrt(pow((vy_set + wz_set*0.707f),2)+pow((vx_set + wz_set*0.707f),2));
 
 //1右下
-		wheel_angle[1]=Angle_Limit(atan2(vy_set + wz_set*0.707f,vx_set - wz_set*0.707f)/PI*180.0,360.0f);//315(-45)  (0 -- 360)
+		wheel_angle[1]=Angle_Limit(atan2(vy_set + wz_set*0.707f,vx_set - wz_set*0.707f)/PI*180.0,360.0f);//(0 -- 360)
         wheel_angle[1]=-wheel_angle[1];
         wheel_angle[1]=Angle_Limit(wheel_angle[1],360);
 		if(fabs(Find_min_Angle(chassis_move.course_angle[1],wheel_angle[1]))>90)
 		{
-				wheel_angle[1] += 180;		
+				wheel_angle[1] += 180;
 				wheel_angle[1]=Angle_Limit(wheel_angle[1],360);
 				drct[1] = -1;
 		}
@@ -415,12 +425,12 @@ static void chassis_vector_to_agv_calculate(float wheel_angle[4],float wheel_spe
 		wheel_speed[1] = drct[1]*sqrt(pow((vy_set + wz_set*0.707f),2)+pow((vx_set - wz_set*0.707f),2));
 
 //2右上
-        wheel_angle[2]=Angle_Limit(atan2(vy_set - wz_set*0.707f,vx_set - wz_set*0.707f)/PI*180.0,360.0f);//315(-45)  (0 -- 360)
+        wheel_angle[2]=Angle_Limit(atan2(vy_set - wz_set*0.707f,vx_set - wz_set*0.707f)/PI*180.0,360.0f);//(0 -- 360)
         wheel_angle[2]=-wheel_angle[2];
         wheel_angle[2]=Angle_Limit(wheel_angle[2],360);
 		if(fabs(Find_min_Angle(chassis_move.course_angle[2],wheel_angle[2]))>90)
 		{
-				wheel_angle[2] += 180;		
+				wheel_angle[2] += 180;
 				wheel_angle[2]=Angle_Limit(wheel_angle[2],360);
 				drct[2] = -1;
 		}
@@ -433,7 +443,7 @@ static void chassis_vector_to_agv_calculate(float wheel_angle[4],float wheel_spe
         wheel_angle[3]=Angle_Limit(wheel_angle[3],360);
 		if(fabs(Find_min_Angle(chassis_move.course_angle[3],wheel_angle[3]))>90)
 		{
-				wheel_angle[3] += 180;		
+				wheel_angle[3] += 180;
 				wheel_angle[3]=Angle_Limit(wheel_angle[3],360);
 				drct[3] = 1;
 		}
@@ -486,7 +496,7 @@ static void chassis_control_loop(chassis_move_t *chassis_move_control_loop)
 	//计算pid
 	for (int i = 0; i < 4; i++)
 		{
-        PID_calc(&chassis_move_control_loop->chassis_drive_speed_pid[i], 
+            PID_calc(&chassis_move_control_loop->chassis_drive_speed_pid[i], 
 				  chassis_move_control_loop->motor_chassis[i].speed,chassis_move_control_loop->drive_set_speed[i]);
 		}
 					//计算6020角度串速度环，速度环做内环，角度环做外环

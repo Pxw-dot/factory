@@ -3,12 +3,15 @@
 #include "main.h"
 #include "bsp_fdcan.h"
 #include "detect_task.h"
+#include "user_lib.h"
 
 extern motor_t motor[num];
 //FDCAN_RxHeaderTypeDef pRxHeader;
 //uint8_t rx_data[8];
 
 motor_measure_t motor_drive[4],motor_course[4],motor_yaw;//4个驱动电机，4个航向电机
+int16_t VX_R=0,VY_R=0,WZ_R=0,MoDe_R=0;
+MedianFilter filter_6020[4],filter_8009;
 
 FDCAN_RxFrame_TypeDef FDCAN1_RxFrame;
 FDCAN_RxFrame_TypeDef FDCAN2_RxFrame;
@@ -51,6 +54,7 @@ FDCAN_TxFrame_TypeDef DMBordTxFrame = {
 //motor.data read
 #define get_motor_measure(ptr, data)                                    \
     {                                                                   \
+        (ptr)->last_speed_rpm = (ptr)->speed_rpm;                       \
         (ptr)->last_ecd = (ptr)->ecd;                                   \
         (ptr)->ecd = (uint16_t)((data)[0] << 8 | (data)[1]);            \
         (ptr)->speed_rpm = (uint16_t)((data)[2] << 8 | (data)[3]);      \
@@ -183,31 +187,51 @@ void FDCAN2_RxFifo0RxHandler(uint32_t *StdId,uint8_t Data[8])
     {
         case CAN_6020_M1_ID://0x205
         {
+            filter_6020[0].N++;
+            if(filter_6020[0].N>=5)
+            {filter_6020[0].N=5;}
             get_motor_measure(&motor_course[0], Data);
+            motor_course[0].ecd=median_filter(&filter_6020[0],motor_course[0].ecd);
             detect_hook(COURSE_MOTOR1_TOE);
             break;
 		}
         case CAN_6020_M2_ID://0x206
        	{
+            filter_6020[1].N++;
+            if(filter_6020[1].N>=5)
+            {filter_6020[1].N=5;}
             get_motor_measure(&motor_course[1], Data);
+            motor_course[1].ecd=median_filter(&filter_6020[1],motor_course[1].ecd);
             detect_hook(COURSE_MOTOR2_TOE);
             break;
 		}
         case CAN_6020_M3_ID://0x207
        	{
+            filter_6020[2].N++;
+            if(filter_6020[2].N>=5)
+            {filter_6020[2].N=5;}
             get_motor_measure(&motor_course[2], Data);
+            motor_course[2].ecd=median_filter(&filter_6020[2],motor_course[2].ecd);
             detect_hook(COURSE_MOTOR3_TOE);
             break;
 		}
         case CAN_6020_M4_ID://0x208
        	{
+            filter_6020[3].N++;
+            if(filter_6020[3].N>=5)
+            {filter_6020[3].N=5;}
             get_motor_measure(&motor_course[3], Data);
+            motor_course[3].ecd=median_filter(&filter_6020[3],motor_course[3].ecd);
             detect_hook(COURSE_MOTOR4_TOE);
             break;
 		}
         case CAN_8009_ID://0x301
 		{
+            filter_8009.N++;
+            if(filter_8009.N>=5)
+            {filter_8009.N=5;}
             dm_motor_1_to_4_fbdata(&motor_yaw, Data);
+            motor_yaw.ecd=median_filter(&filter_8009,motor_yaw.ecd);
 			break;
 		}
         default:
@@ -215,10 +239,30 @@ void FDCAN2_RxFifo0RxHandler(uint32_t *StdId,uint8_t Data[8])
             break;
         }
     }
+//    for(uint8_t i=0;i<4;i++)
+//    {   
+//        float a=0.9f,b=0.9f;
+//        motor_course[i].speed_rpm=a*motor_course[i].speed_rpm+(1-a)*motor_course[i].last_speed_rpm;
+//        motor_course[i].ecd=b*motor_course[i].ecd+(1-b)*motor_course[i].last_ecd;
+//    }
 }
 void FDCAN3_RxFifo0RxHandler(uint32_t *StdId,uint8_t Data[8])
 {
-    
+    switch (*StdId)
+    {
+        case 0x666:
+		{
+            VX_R=(int16_t)(Data[0]<<8|Data[1]);
+            VY_R=(int16_t)(Data[2]<<8|Data[3]);
+            WZ_R=(int16_t)(Data[4]<<8|Data[5]);
+            MoDe_R=Data[6];
+			break;
+		}
+        default:
+        {
+            break;
+        }
+    }
 }
 
 
