@@ -4,76 +4,95 @@
 
 typedef __packed struct
 {
-    fp32 input;        //ÊäÈëÊı¾İ
-    fp32 out;          //Êä³öÊı¾İ
-    fp32 min_value;    //ÏŞ·ù×îĞ¡Öµ
-    fp32 max_value;    //ÏŞ·ù×î´óÖµ
-    fp32 frame_period; //Ê±¼ä¼ä¸ô
+    fp32 input;        //è¾“å…¥æ•°æ®
+    fp32 out;          //è¾“å‡ºæ•°æ®
+    fp32 min_value;    //é™å¹…æœ€å°å€¼
+    fp32 max_value;    //é™å¹…æœ€å¤§å€¼
+    fp32 frame_period; //æ—¶é—´é—´éš”
 } ramp_function_source_t;
 
 typedef __packed struct
 {
-    fp32 input;        //ÊäÈëÊı¾İ
-    fp32 out;          //ÂË²¨Êä³öµÄÊı¾İ
-    fp32 num[1];       //ÂË²¨²ÎÊı
-    fp32 frame_period; //ÂË²¨µÄÊ±¼ä¼ä¸ô µ¥Î» s
+    fp32 input;        //è¾“å…¥æ•°æ®
+    fp32 out;          //æ»¤æ³¢è¾“å‡ºçš„æ•°æ®
+    fp32 num[1];       //æ»¤æ³¢å‚æ•°
+    fp32 frame_period; //æ»¤æ³¢çš„æ—¶é—´é—´éš” å•ä½ s
 } first_order_filter_type_t;
 
-#define FILTER_WINDOW_SIZE 5 // ÖĞÖµÂË²¨´°¿Ú´óĞ¡£¬½¨ÒéÈ¡5»ò7µÈÆæÊı
+//Så‹åŠ å‡é€Ÿæ»¤æ³¢å™¨åœè½¦å½’é›¶é˜ˆå€¼ï¼šç›®æ ‡ä¸º0ä¸”é€Ÿåº¦è¯¯å·®å°äºè¯¥å€¼æ—¶ï¼Œè¾“å‡ºä¸å†…éƒ¨åŠ é€Ÿåº¦ç›´æ¥ç½®0
+#define S_CURVE_FILTER_STOP_EPS  0.01f
 
-// ¶¨ÒåÖĞÖµÂË²¨Æ÷½á¹¹Ìå
+//Så‹åŠ å‡é€Ÿæ»¤æ³¢å™¨ï¼ˆå¢é‡å¼S-Curveï¼Œé™åˆ¶é€Ÿåº¦/åŠ é€Ÿåº¦/åŠ åŠ é€Ÿåº¦ï¼‰
+typedef __packed struct
+{
+    fp32 input;  //è¾“å…¥æ•°æ®ï¼ˆç›®æ ‡é€Ÿåº¦ï¼‰
+    fp32 out;    //æ»¤æ³¢è¾“å‡ºçš„æ•°æ®ï¼ˆå¹³æ»‘åé€Ÿåº¦ï¼‰
+    fp32 accel;  //å†…éƒ¨åŠ é€Ÿåº¦çŠ¶æ€
+    fp32 dt;     //æ§åˆ¶å‘¨æœŸ å•ä½ s
+    fp32 v_max;  //é€Ÿåº¦é™å¹…
+    fp32 a_max;  //æœ€å¤§åŠ é€Ÿåº¦
+    fp32 j_max;  //æœ€å¤§åŠ åŠ é€Ÿåº¦
+} s_curve_filter_type_t;
+
+#define FILTER_WINDOW_SIZE 5 // ä¸­å€¼æ»¤æ³¢çª—å£å¤§å°ï¼Œå»ºè®®å–5æˆ–7ç­‰å¥‡æ•°
+
+// å®šä¹‰ä¸­å€¼æ»¤æ³¢å™¨ç»“æ„ä½“
 typedef __packed struct 
 {
     uint16_t buffer[FILTER_WINDOW_SIZE];
-    uint16_t sorted_buffer[FILTER_WINDOW_SIZE]; // ÓÃÓÚÅÅĞòµÄÁÙÊ±Êı×é
+    uint16_t sorted_buffer[FILTER_WINDOW_SIZE]; // ç”¨äºæ’åºçš„ä¸´æ—¶æ•°ç»„
     uint16_t index;
     uint8_t N;
 } MedianFilter;
 
-//¿ìËÙ¿ª·½
+//å¿«é€Ÿå¼€æ–¹
 extern fp32 invSqrt(fp32 num);
 
-//Ğ±²¨º¯Êı³õÊ¼»¯
+//æ–œæ³¢å‡½æ•°åˆå§‹åŒ–
 void ramp_init(ramp_function_source_t *ramp_source_type, fp32 frame_period, fp32 max, fp32 min);
 
-//Ğ±²¨º¯Êı¼ÆËã
+//æ–œæ³¢å‡½æ•°è®¡ç®—
 void ramp_calc(ramp_function_source_t *ramp_source_type, fp32 input);
-//Ò»½×ÂË²¨³õÊ¼»¯
+//ä¸€é˜¶æ»¤æ³¢åˆå§‹åŒ–
 extern void first_order_filter_init(first_order_filter_type_t *first_order_filter_type, fp32 frame_period, const fp32 num[1]);
-//Ò»½×ÂË²¨¼ÆËã
+//ä¸€é˜¶æ»¤æ³¢è®¡ç®—
 extern void first_order_filter_cali(first_order_filter_type_t *first_order_filter_type, fp32 input);
-//¾ø¶ÔÏŞÖÆ
+//Så‹åŠ å‡é€Ÿæ»¤æ³¢å™¨åˆå§‹åŒ–ï¼ˆframe_periodå•ä½sï¼Œv_max/a_max/j_maxåˆ†åˆ«ä¸ºé€Ÿåº¦ã€åŠ é€Ÿåº¦ã€åŠ åŠ é€Ÿåº¦é™å¹…ï¼‰
+extern void s_curve_filter_init(s_curve_filter_type_t *s_curve_filter_type, fp32 frame_period, fp32 v_max, fp32 a_max, fp32 j_max);
+//Så‹åŠ å‡é€Ÿæ»¤æ³¢å™¨è®¡ç®—ï¼ˆinputä¸ºç›®æ ‡é€Ÿåº¦ï¼Œå¹³æ»‘åé€Ÿåº¦å­˜äºoutï¼‰
+extern void s_curve_filter_calc(s_curve_filter_type_t *s_curve_filter_type, fp32 input);
+//ç»å¯¹é™åˆ¶
 extern void abs_limit(fp32 *num, fp32 Limit);
-//ÅĞ¶Ï·ûºÅÎ»
+//åˆ¤æ–­ç¬¦å·ä½
 extern fp32 sign(fp32 value);
-//¸¡µãËÀÇø
+//æµ®ç‚¹æ­»åŒº
 extern fp32 fp32_deadline(fp32 Value, fp32 minValue, fp32 maxValue);
-//int26ËÀÇø
+//int26æ­»åŒº
 extern int16_t int16_deadline(int16_t Value, int16_t minValue, int16_t maxValue);
-//ÏŞ·ùº¯Êı
+//é™å¹…å‡½æ•°
 extern fp32 fp32_constrain(fp32 Value, fp32 minValue, fp32 maxValue);
-//ÏŞ·ùº¯Êı
+//é™å¹…å‡½æ•°
 extern int16_t int16_constrain(int16_t Value, int16_t minValue, int16_t maxValue);
-//Ñ­»·ÏŞ·ùº¯Êı
+//å¾ªç¯é™å¹…å‡½æ•°
 extern fp32 loop_fp32_constrain(fp32 Input, fp32 minValue, fp32 maxValue);
-//½Ç¶È ¡ãÏŞ·ù 180 ~ -180
+//è§’åº¦ Â°é™å¹… 180 ~ -180
 extern fp32 theta_format(fp32 Ang);
 
 float Angle_Limit (float angle ,float max);
 
-//Çó¾ø¶ÔÖµ
+//æ±‚ç»å¯¹å€¼
 fp32 Math_Abs(fp32 x);
-//ÖĞÖµÂË²¨
+//ä¸­å€¼æ»¤æ³¢
 void filter_init(MedianFilter* filter);
 uint16_t median_filter(MedianFilter* filter, uint16_t new_value);
 
 
 
 
-// rpm»»Ëãµ½rad/s
+// rpmæ¢ç®—åˆ°rad/s
 #define RPM_TO_RADPS (2.0f * PI / 60.0f)
 
-//»¡¶È¸ñÊ½»¯Îª-PI~PI
+//å¼§åº¦æ ¼å¼åŒ–ä¸º-PI~PI
 #define rad_format(Ang) loop_fp32_constrain((Ang), -PI, PI)
 
 #endif

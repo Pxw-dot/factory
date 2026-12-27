@@ -119,7 +119,6 @@ typedef enum
     ROBOTARM_RELAX = 0,
     ROBOTARM_RC,
     ROBOTARM_INIT,
-    ROBOTARM_KEY,
     ROBOTARM_CUSTOMER,
     ROBOTARM_ACTION,
     ROBOTARM_DISIBLE
@@ -172,13 +171,7 @@ typedef struct
 
 } Arm_Location_Typedef_s;
 
-// typedef struct
-// {
-// 	Robot_Arm_Motor_Encoder_Typedef_s MotorData[7]; // 7个电机的数据
 
-// } Robot_Arm_Motor_Typedef_s;
-
-// // 关节到位情况，供路径点使用
 typedef enum
 {
 	ROBOTARM_LOCATION_NOTREADY,

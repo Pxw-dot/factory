@@ -279,26 +279,12 @@ void Referee_Mapping_Data_Receive(uint8_t *data)
 	switch (referee_mapping_data.RS_frame_point->cmd_id)
 	{
 	 case 0x0302:	// 图传链路--自定义控制器
-//	 	referee_mapping_data.ext_customcontroler_data.Yaw=(float)(data[0]<<16|data[1]<<8|data[2])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Pitch1=(float)(data[3]<<16|data[4]<<8|data[5])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Pitch2=(float)(data[6]<<16|data[7]<<8|data[8])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Roll1=(float)(data[9]<<16|data[10]<<8|data[11])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Pitch3=(float)(data[12]<<16|data[13]<<8|data[14])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Roll2=(float)(data[15]<<16|data[16]<<8|data[17])/100.0f;
-     
-//        referee_mapping_data.ext_customcontroler_data.Yaw=(float)(data[0]<<24|data[1]<<16|data[2]<<8|data[3])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Pitch1=(float)(data[4]<<24|data[5]<<16|data[6]<<8|data[7])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Pitch2=(float)(data[8]<<24|data[9]<<16|data[10]<<8|data[11])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Roll1=(float)(data[12]<<24|data[13]<<16|data[14]<<8|data[15])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Pitch3=(float)(data[16]<<24|data[17]<<16|data[18]<<8|data[19])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Roll2=(float)(data[20]<<24|data[21]<<16|data[22]<<8|data[23])/100.0f;
-//        referee_mapping_data.ext_customcontroler_data.Key_State=data[24];
      memmove(&referee_mapping_data.ext_customcontroler_data, data, 30);
 	 	break;
 
-//	case 0x0304: // 图传链路--键鼠
-//		memmove(&referee_mapping_data.remote_control_data, data, 10);
-//		break;
+	case 0x0304: // 图传链路--键鼠
+		memmove(&referee_mapping_data.remote_control_data, data, 10);
+		break;
 
 	default:
 		break;

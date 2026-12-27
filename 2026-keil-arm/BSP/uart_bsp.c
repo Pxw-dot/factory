@@ -79,32 +79,14 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
 		}
 	}
 
-  else if(huart->Instance == USART10)
-  {
-	  
-	  USER_USART10_RxHandler(&huart10);
-	  
-//		if (Size <= RS485_DataLength)
-//		{
-//			HAL_UARTEx_ReceiveToIdle_DMA(&huart10, (uint8_t *)&RxBufferData, RS485_DataLength); // 接收完毕后重启
-
-//		}
-//		else  // 接收数据长度大于BUFF_SIZE，错误处理
-//		{	
-//			memset(&RxBufferData, 0, RS485_DataLength);
-//			HAL_UARTEx_ReceiveToIdle_DMA(&huart10, (uint8_t *)&RxBufferData, RS485_DataLength); // 接收完毕后重启
-//		}
-  }
+     else if(huart->Instance == USART10)
+     {
+	    USER_USART10_RxHandler(&huart10);
+     }
      else if (huart->Instance == USART1)
 	 {
 	 	USER_USART1_RxHandler(&huart1);//接收主控数据
 	 }
-	
-//	 else if (huart->Instance == UART7)
-//	 {
-//	 	USER_USART7_RxHandler(&huart7);//接收图传链路数据
-//	 }
-	
 }
 
 void HAL_UART_ErrorCallback(UART_HandleTypeDef * huart)

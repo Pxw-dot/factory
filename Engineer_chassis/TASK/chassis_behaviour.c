@@ -5,144 +5,43 @@ extern chassis_move_t chassis_move;
 chassis_behaviour_e chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
 extern int16_t VX_R,VY_R,WZ_R,MoDe_R;
 /**
-  * @brief          Í¨¹ıÂß¼­ÅĞ¶Ï£¬¸³Öµ"chassis_behaviour_mode"³ÉÄÄÖÖÄ£Ê½
-  * @param[in]      chassis_move_mode: µ×ÅÌÊı¾İ
+  * @brief          é€šè¿‡é€»è¾‘åˆ¤æ–­ï¼Œèµ‹å€¼"chassis_behaviour_mode"æˆå“ªç§æ¨¡å¼
+  * @param[in]      chassis_move_mode: åº•ç›˜æ•°æ®
   * @retval         none
   */
 void chassis_behaviour_mode_set(chassis_move_t *chassis_move_mode)
 {
-	static uint8_t halt = 0;
-	static uint8_t flag=0;
     if (chassis_move_mode == NULL)
     {
         return;
     }
-			chassis_move_mode->last_chassis_mode = chassis_move_mode->chassis_mode;
-		//¸úËæÔÆÌ¨
-//    if (chassis_move_mode->get_gimbal_data->rc_data.rc_sl==1)
-//    {
-//        chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
-//    }
-//		
-		//¼üÊó²Ù×÷
-//		if(TOE_IS_ERR_RC && !TOE_IS_ERR_IMAGETRANSFER)
-//		{
-//			if(halt)
-//				chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
-//			else
-//			{
-//				if(chassis_move.get_gimbal_data->rc_data.rc_key_v & KEY_PRESSED_OFFSET_F)
-//					 chassis_behaviour_mode = CHASSIS_FLY;
-//				else if(chassis_move.get_gimbal_data->rc_data.rc_key_v & KEY_PRESSED_OFFSET_Q)
-//					 chassis_behaviour_mode = CHASSIS_ALONE;
-//				else
-//				{
-//					if(flag == 1)
-//						chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
-//					else if(flag == 0)
-//						chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
-//					
-//					if(Key_ScanValue.Key_Value.E || Key_ScanValue.Key_Value.FN_1)//&& !Key_ScanValue.Key_Value_Last.E)
-//					{
-//						if(chassis_behaviour_mode == CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW)
-//						{
-//							chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
-//							flag = 1;
-//						}
-//						else if(chassis_behaviour_mode == CHASSIS_TOP_FOLLOW_GIMBAL_YAW)
-//						{
-//							chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
-//							flag = 0;
-//						}
-//					}
-//				}
-//			}
-
-//		}
-//    else if ( !TOE_IS_ERR_RC && chassis_move_mode->get_gimbal_data->rc_data.rc_sl==1)
-//    {
-//				if(chassis_move.get_gimbal_data->rc_data.rc_key_v & KEY_PRESSED_OFFSET_F)
-//					 chassis_behaviour_mode = CHASSIS_FLY; 
-//				else
-//				{
-//					if(flag == 1)
-//						chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
-//					else if(flag == 0)
-//						chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
-//					
-//					if(Key_ScanValue.Key_Value.E )//&& !Key_ScanValue.Key_Value_Last.E)
-//					{
-//						if(chassis_behaviour_mode == CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW)
-//						{
-//							chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
-//							flag = 1;
-//						}
-//						else if(chassis_behaviour_mode == CHASSIS_TOP_FOLLOW_GIMBAL_YAW)
-//						{
-//							chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
-//							flag = 0;
-//						}
-//					}
-//				}
-//	 }
-//		//µ×ÅÌÎŞÁ¦
-//    else if(chassis_move_mode->get_gimbal_data->rc_data.rc_sl==3)
-//    {
-//					chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
-//    }
-//		//µ×ÅÌĞ¡ÍÓÂİ£¬²»¸úÔÆÌ¨
-//	else if(chassis_move_mode->get_gimbal_data->rc_data.rc_sl==2)
-//    {
-//        chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
-//    }
- 
-//	    if(chassis_move_mode->chassis_RC->rc.s[1]==3)//×óÖĞ£¬Õı³£ĞĞÊ»
-        if(MoDe_R==1)
-          {
-              chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
-//              chassis_behaviour_mode = CHASSIS_ALONE;
-          }
-//		else if(chassis_move_mode->chassis_RC->rc.s[1]==1)//×óÉÏ£¬Ğ¡ÍÓÂİ
-//          {
-//              chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
-//          }
-        else if(MoDe_R==2)//×óÏÂ£¬ÒÔÔÆÌ¨·½ÏòÎªÕıÏòĞĞ½ø
-          {
-//              chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;//Ğ¡ÍÓÂİ
-//              chassis_behaviour_mode = CHASSIS_ALONE;
-              chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
-          }
-//        if(chassis_move_mode->chassis_RC->rc.s[0]==1)//ÓÒÉÏ
-//          {
-//              chassis_behaviour_mode = CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW;
-//          }
-		//µ×ÅÌÎŞÁ¦
+	chassis_move_mode->last_chassis_mode = chassis_move_mode->chassis_mode;
+		
+    if(MoDe_R==1)
+    {
+       chassis_behaviour_mode = CHASSIS_ZERO_FORCE;
+    }
+    else if(MoDe_R==2)//å·¦ä¸‹ï¼Œä»¥äº‘å°æ–¹å‘ä¸ºæ­£å‘è¡Œè¿›
+    {
+       chassis_behaviour_mode = CHASSIS_TOP_FOLLOW_GIMBAL_YAW;
+    }
     if (chassis_behaviour_mode == CHASSIS_ZERO_FORCE)
     {
         chassis_move_mode->chassis_mode = CHASSIS_VECTOR_ZERO_FORCE;
     }
-		//Ğ¡ÍÓÂİ²»¸úËæÔÆÌ¨
-		else if(chassis_behaviour_mode == CHASSIS_TOP_FOLLOW_GIMBAL_YAW)
-		{
-			  chassis_move_mode->chassis_mode = CHASSIS_VECTOR_TOP_FOLLOW_GIMBAL_YAW;
-		}
-		//¸úËæÔÆÌ¨
-		else if(chassis_behaviour_mode == CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW)
-		{
-			chassis_move_mode->chassis_mode = CHASSIS_VECTOR_DIRECTION_FOLLOW_GIMBAL_YAW; 
-		}
-		else if(chassis_behaviour_mode == CHASSIS_ALONE)
-		{
-			chassis_move_mode->chassis_mode = CHASSIS_VECTOR_ALONE; 
-		}
+		//è·Ÿéšäº‘å°
+	else if(chassis_behaviour_mode == CHASSIS_DIRECTION_FOLLOW_GIMBAL_YAW)
+    {
+	    chassis_move_mode->chassis_mode = CHASSIS_VECTOR_DIRECTION_FOLLOW_GIMBAL_YAW; 
+	}
 		
 }
 
 /**
-  * @brief          ¸ù¾İÒ£¿ØÆ÷Í¨µÀÖµ£¬¼ÆËã×İÏòºÍºáÒÆËÙ¶È               
-  * @param[out]     vx_set: ×İÏòËÙ¶ÈÖ¸Õë
-  * @param[out]     vy_set: ºáÏòËÙ¶ÈÖ¸Õë
-  * @param[out]     chassis_move_rc_to_vector: "chassis_move" ±äÁ¿Ö¸Õë
+  * @brief          æ ¹æ®é¥æ§å™¨é€šé“å€¼ï¼Œè®¡ç®—çºµå‘å’Œæ¨ªç§»é€Ÿåº¦               
+  * @param[out]     vx_set: çºµå‘é€Ÿåº¦æŒ‡é’ˆ
+  * @param[out]     vy_set: æ¨ªå‘é€Ÿåº¦æŒ‡é’ˆ
+  * @param[out]     chassis_move_rc_to_vector: "chassis_move" å˜é‡æŒ‡é’ˆ
   * @retval         none
   */
 void chassis_rc_to_control_vector(float *vx_set, float *vy_set, float *wz_set, chassis_move_t *chassis_move_rc_to_vector)
@@ -152,36 +51,14 @@ void chassis_rc_to_control_vector(float *vx_set, float *vy_set, float *wz_set, c
 	float key_vx=0,key_vy=0;
 	float final_vx=0,final_vy=0,final_wz=0;
 	
-  //ËÀÇøÏŞÖÆ£¬ÒòÎªÒ£¿ØÆ÷¿ÉÄÜ´æÔÚ²îÒì Ò¡¸ËÔÚÖĞ¼ä£¬ÆäÖµ²»Îª0
+  //æ­»åŒºé™åˆ¶ï¼Œå› ä¸ºé¥æ§å™¨å¯èƒ½å­˜åœ¨å·®å¼‚ æ‘‡æ†åœ¨ä¸­é—´ï¼Œå…¶å€¼ä¸ä¸º0
   rc_deadband_limit(VX_R, vx_channel, CHASSIS_RC_DEADLINE);
   rc_deadband_limit(VY_R, vy_channel, CHASSIS_RC_DEADLINE);
   rc_deadband_limit(WZ_R, wz_channel, CHASSIS_RC_DEADLINE);
-//  rc_deadband_limit(chassis_move_rc_to_vector->get_gimbal_data->rc_data.vx_set, vx_channel, CHASSIS_RC_DEADLINE);
-//  rc_deadband_limit(chassis_move_rc_to_vector->get_gimbal_data->rc_data.vy_set, vy_channel, CHASSIS_RC_DEADLINE);
-//  rc_deadband_limit(chassis_move_rc_to_vector->get_gimbal_data->rc_data.wz_set, wz_channel, CHASSIS_RC_DEADLINE);
 
 	  rc_vx = vx_channel * CHASSIS_VX_RC_SEN;
       rc_vy = -vy_channel * CHASSIS_VY_RC_SEN;
 	  rc_wz = wz_channel * CHASSIS_WZ_RC_SEN;
-
-    //¼üÅÌ¿ØÖÆ
-//    if (chassis_move_rc_to_vector->get_gimbal_data->rc_data.rc_key_v & KEY_PRESSED_OFFSET_D)
-//    {
-//        key_vx = -MAX_SPEED;
-//    }
-//    else if (chassis_move_rc_to_vector->get_gimbal_data->rc_data.rc_key_v  & KEY_PRESSED_OFFSET_A)
-//    {
-//        key_vx = MAX_SPEED;
-//    }
-
-//    if (chassis_move_rc_to_vector->get_gimbal_data->rc_data.rc_key_v  & KEY_PRESSED_OFFSET_S)
-//    {
-//        key_vy = -MAX_SPEED;
-//    }
-//    else if (chassis_move_rc_to_vector->get_gimbal_data->rc_data.rc_key_v  & KEY_PRESSED_OFFSET_W)
-//    {
-//        key_vy =MAX_SPEED;
-//    }
 	
 	final_vx = key_vx+rc_vx;
 	final_vy = key_vy+rc_vy;
@@ -191,25 +68,12 @@ void chassis_rc_to_control_vector(float *vx_set, float *vy_set, float *wz_set, c
 	final_vx = fp32_constrain(final_vx, chassis_move_rc_to_vector->vx_min_speed, chassis_move_rc_to_vector->vx_max_speed);	
 	final_vy = fp32_constrain(final_vy, chassis_move_rc_to_vector->vy_min_speed, chassis_move_rc_to_vector->vy_max_speed);	
 		
-	//Ò»½×µÍÍ¨ÂË²¨´úÌæĞ±²¨×÷Îªµ×ÅÌËÙ¶ÈÊäÈë
-  first_order_filter_cali(&chassis_move_rc_to_vector->chassis_cmd_slow_set_vx, final_vx);
-  first_order_filter_cali(&chassis_move_rc_to_vector->chassis_cmd_slow_set_vy, final_vy);
-  first_order_filter_cali(&chassis_move_rc_to_vector->chassis_cmd_slow_set_wz, final_wz);
-	
-  if (final_vx < CHASSIS_RC_DEADLINE * CHASSIS_VX_RC_SEN && final_vx > -CHASSIS_RC_DEADLINE * CHASSIS_VX_RC_SEN)
-  {
-      chassis_move_rc_to_vector->chassis_cmd_slow_set_vx.out = 0.0f;
-  }
+	//Så‹åŠ å‡é€Ÿæ»¤æ³¢ä»£æ›¿ä¸€é˜¶ä½é€šï¼šé™åˆ¶åŠ é€Ÿåº¦ä¸åŠ åŠ é€Ÿåº¦ï¼Œå®ç°ç¼“åŠ ç¼“å‡
+	//æ‘‡æ†å›ä¸­(target=0)æ—¶ç”±æ»¤æ³¢å™¨å†…éƒ¨å¹³é¡ºåˆ¹åœå¹¶ç²¾ç¡®å½’é›¶ï¼Œæ— éœ€å†ç¡¬ç½®é›¶
+  s_curve_filter_calc(&chassis_move_rc_to_vector->chassis_cmd_slow_set_vx, final_vx);
+  s_curve_filter_calc(&chassis_move_rc_to_vector->chassis_cmd_slow_set_vy, final_vy);
+  s_curve_filter_calc(&chassis_move_rc_to_vector->chassis_cmd_slow_set_wz, final_wz);
 
-  if (final_vy < CHASSIS_RC_DEADLINE * CHASSIS_VY_RC_SEN && final_vy > -CHASSIS_RC_DEADLINE * CHASSIS_VY_RC_SEN)
-  {
-      chassis_move_rc_to_vector->chassis_cmd_slow_set_vy.out = 0.0f;
-  }
-  if (final_wz < CHASSIS_RC_DEADLINE * CHASSIS_WZ_RC_SEN && final_wz > -CHASSIS_RC_DEADLINE * CHASSIS_WZ_RC_SEN)
-  {
-      chassis_move_rc_to_vector->chassis_cmd_slow_set_wz.out = 0.0f;
-  }    
-	
 	*vx_set = chassis_move_rc_to_vector->chassis_cmd_slow_set_vx.out;
     *vy_set = chassis_move_rc_to_vector->chassis_cmd_slow_set_vy.out;
 	*wz_set = chassis_move_rc_to_vector->chassis_cmd_slow_set_wz.out;
@@ -218,11 +82,11 @@ void chassis_rc_to_control_vector(float *vx_set, float *vy_set, float *wz_set, c
 
 
 /**
-  * @brief          ÉèÖÃ¿ØÖÆÁ¿.¸ù¾İ²»Í¬µ×ÅÌ¿ØÖÆÄ£Ê½£¬Èı¸ö²ÎÊı»á¿ØÖÆ²»Í¬ÔË¶¯.ÔÚÕâ¸öº¯ÊıÀïÃæ£¬»áµ÷ÓÃ²»Í¬µÄ¿ØÖÆº¯Êı.
-  * @param[out]     vx_set, Í¨³£¿ØÖÆ×İÏòÒÆ¶¯.
-  * @param[out]     vy_set, Í¨³£¿ØÖÆºáÏòÒÆ¶¯.
-  * @param[out]     wz_set, Í¨³£¿ØÖÆĞı×ªÔË¶¯.
-  * @param[in]      chassis_move_rc_to_vector,  °üÀ¨µ×ÅÌËùÓĞĞÅÏ¢.
+  * @brief          è®¾ç½®æ§åˆ¶é‡.æ ¹æ®ä¸åŒåº•ç›˜æ§åˆ¶æ¨¡å¼ï¼Œä¸‰ä¸ªå‚æ•°ä¼šæ§åˆ¶ä¸åŒè¿åŠ¨.åœ¨è¿™ä¸ªå‡½æ•°é‡Œé¢ï¼Œä¼šè°ƒç”¨ä¸åŒçš„æ§åˆ¶å‡½æ•°.
+  * @param[out]     vx_set, é€šå¸¸æ§åˆ¶çºµå‘ç§»åŠ¨.
+  * @param[out]     vy_set, é€šå¸¸æ§åˆ¶æ¨ªå‘ç§»åŠ¨.
+  * @param[out]     wz_set, é€šå¸¸æ§åˆ¶æ—‹è½¬è¿åŠ¨.
+  * @param[in]      chassis_move_rc_to_vector,  åŒ…æ‹¬åº•ç›˜æ‰€æœ‰ä¿¡æ¯.
   * @retval         none
   */
 

@@ -203,7 +203,6 @@ void fdcanx_send_data(hcan_t *hfdcan, uint16_t id, uint8_t *data, uint32_t len)
 	pTxHeader.Identifier  = id;
 	pTxHeader.IdType	  = FDCAN_STANDARD_ID;
 	pTxHeader.TxFrameType = FDCAN_DATA_FRAME;
-
 	// if (len <= 8) {
 	// 	pTxHeader.DataLength = len << 16;
 	// } else if (len == 12) {
@@ -229,10 +228,6 @@ void fdcanx_send_data(hcan_t *hfdcan, uint16_t id, uint8_t *data, uint32_t len)
 	pTxHeader.TxEventFifoControl  = FDCAN_NO_TX_EVENTS;
 	pTxHeader.MessageMarker		  = 0;
 
-	// if (HAL_FDCAN_AddMessageToTxFifoQ(hfdcan, &pTxHeader, data) != HAL_OK) {
-	// 	return 1; // ·¢ËÍ
-	// }
-	// return 0;
 	HAL_FDCAN_AddMessageToTxFifoQ(hfdcan, &pTxHeader, data);
 }
 

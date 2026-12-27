@@ -2,7 +2,6 @@
 #include "ArmBehavior.h"
 #include "DecideTask.h"
 #include "uart_bsp.h"
-#include "action_group.h"
 
 extern decide_move_t decide_move;
 extern Motor_Parameters Robot_Arm_Datas;
@@ -11,7 +10,6 @@ extern uint8_t arm_flag;
 void RobotArmModeSet(Motor_Parameters *RobotArmMode);
 static void RobotArmControl_fun(Motor_Parameters *RobotArmControl);
 void RobotArmRCControl_fun(Motor_Parameters *RobotArmRCControl);
-void RobotArmKeyControl(Motor_Parameters *RobotArmRCControl);
 
 //ËÀÇøÏÞÖÆ
 #define rc_deadline_limit(input, output, dealine)        \
@@ -41,8 +39,6 @@ void ArmTask_F(void const * argument)
 	osDelay(500);
 	Joint_init();
 
-//	save_pos_zero(&hfdcan2,0x04,POS_MODE);
-//  save_pos_zero(&hfdcan1,0x03,MIT_MODE);
 	osDelay(500);
 	while(1)
 	{
@@ -100,28 +96,16 @@ static void RobotArmControl_fun(Motor_Parameters *RobotArmControl)
 	{
 	case ROBOTARM_RELAX:
 		// »úÐµ±Û·ÅËÉ
-		// RobotArmRelax(RobotArmControl);
 		break;
 	case ROBOTARM_RC:
 		// Ò£¿ØÆ÷¿ØÖÆ»úÐµ±Û
 		RobotArmRCControl_fun(RobotArmControl);
 		break;
-	case ROBOTARM_KEY:
-		// ¼üÅÌ¿ØÖÆ»úÐµ±Û
-		RobotArmKeyControl(RobotArmControl);
-		break;
-	
 	case ROBOTARM_CUSTOMER:
 		DataCombine();
 		break;
-    
-    case ROBOTARM_ACTION:
-//		action_fun();
-		break;
-	
 	default:
 		// »úÐµ±Û·ÅËÉ
-		// RobotArmRelax(RobotArmControl);
 		break;
 	}
 }
@@ -178,32 +162,4 @@ void RobotArmRCControl_fun(Motor_Parameters *RobotArmRCControl)
       RobotArmAimLocationSet(RobotArmRCControl, AXIE_Pitch3, RobotArmRCControl->Arm_Location_Aim.Struct.Pitch3 + Channal_Pitch3);
 	  RobotArmAimLocationSet(RobotArmRCControl, AXIE_Roll2, RobotArmRCControl->Arm_Location_Aim.Struct.Roll2 + Channal_Roll2);
    }
-}
-
-#define YAW_RATIO_KEY 0.01f
-#define PITCH1_RATIO_KEY 0.01f
-#define PITCH2_RATIO_KEY 0.01f
-#define GRIP_RATIO_KEY 0.01f
-void RobotArmKeyControl(Motor_Parameters *ControlDatas)
-{
-	float Channal_Yaw,Channal_Pitch1,Channal_Pitch2,Channal_grip;
-
-	if(ISKEYDOWN_SHIFT(ControlDatas->RC_Data))
-    {
-		Channal_Yaw += (float)IfKeyDown(ControlDatas->RC_Data->key.v, KEY_PRESSED_OFFSET_Z) * YAW_RATIO_KEY;
-		Channal_Yaw -= (float)IfKeyDown(ControlDatas->RC_Data->key.v, KEY_PRESSED_OFFSET_C) * YAW_RATIO_KEY;
-		Channal_Pitch1 += (float)IfKeyDown(ControlDatas->RC_Data->key.v, KEY_PRESSED_OFFSET_A) * PITCH1_RATIO_KEY;
-		Channal_Pitch1 -= (float)IfKeyDown(ControlDatas->RC_Data->key.v, KEY_PRESSED_OFFSET_Q) * PITCH1_RATIO_KEY;
-		Channal_Pitch2 += (float)IfKeyDown(ControlDatas->RC_Data->key.v, KEY_PRESSED_OFFSET_S) * PITCH2_RATIO_KEY;
-		Channal_Pitch2 -= (float)IfKeyDown(ControlDatas->RC_Data->key.v, KEY_PRESSED_OFFSET_W) * PITCH2_RATIO_KEY;
-	
-	}
-	
-	abs_limit(&Channal_Yaw, 1.0f);
-	abs_limit(&Channal_Pitch1, 1.0f);
-	abs_limit(&Channal_Pitch2, 1.0f);
-
-	RobotArmAimLocationDeltaSet(ControlDatas, AXIE_Yaw, Channal_Yaw);
-	RobotArmAimLocationDeltaSet(ControlDatas, AXIE_Pitch1, Channal_Pitch1);
-	RobotArmAimLocationDeltaSet(ControlDatas, AXIE_Pitch2, Channal_Pitch2);
 }

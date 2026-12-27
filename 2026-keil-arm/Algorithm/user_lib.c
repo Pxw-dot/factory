@@ -36,7 +36,7 @@ void ramp_init(ramp_function_source_t *ramp_source_type, float frame_period, flo
 }
 
 /**
- * @brief 斜波函数计算，根据输入的值进行叠加， 输入单位为 /s 即一秒后增加输入的值
+ * @brief 斜坡函数计算，根据输入的值进行叠加， 输入单位为 /s 即一秒后增加输入的值
  * @author RM
  * @param ramp_source_type	斜波函数结构体
  * @param input			    输入值

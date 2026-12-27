@@ -44,23 +44,6 @@ void dm_motor_1_to_4_fbdata(motor_measure_t*motor,uint8_t Data[8])
     motor->temperate = Data[6]; 
 }
 
-//void Cha_Get_Motor_Data(uint8_t i,uint8_t data[],motor_measure_t* Revice_Data)//?????????
-//{
-//	Revice_Data[i].last_ecd = motor_measure_t.;
-//	Revice_Data[i].ecd = (data[0]<<8)|data[1];
-//	Revice_Data[i].given_current = (data[4]<<8)|data[5];
-//	Revice_Data[i].speed_rpm = (data[2]<<8)|data[3];
-//	Revice_Data[i].temperate = data[6];
-//}
-
-//void Gim_Get_Motor_Data(uint8_t i,uint8_t data[],motor_measure_t* Revice_Data)//?????????
-//{
-//	Revice_Data[i].last_ecd = motor_measure_t.ecd;
-//	Revice_Data[i].ecd = (data[0]<<8)|data[1];
-//	Revice_Data[i].given_current = (data[4]<<8)|data[5];
-//	Revice_Data[i].speed_rpm = (data[2]<<8)|data[3];
-//	Revice_Data[i].temperate = data[6];
-//}
 motor_measure_t motor_joint[7];
 motor_measure_t motor_damiao;
 
@@ -101,9 +84,6 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         case CAN_3508_M4_ID:
             get_motor_measure(&motor_joint[5], rx_data);
         break;
-//        case 0x302:
-//            dm_motor_1_to_4_fbdata(&motor_damiao,rx_data);
-//        break;
         default:
         {
             break;
@@ -121,9 +101,6 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         case CAN_6020_M2_ID:
             get_motor_measure(&motor_joint[2], rx_data);
         break;
-//         case CAN_6020_M3_ID:
-//            get_motor_measure(&motor_joint[6], rx_data);
-//        break;
         default:
         {
             break;
@@ -144,7 +121,6 @@ void CAN_cmd_gimbal(int16_t current1, int16_t current2, int16_t current3, int16_
 {
     uint32_t send_mail_box;
     gimbal_tx_message.StdId = 0x1fe;
-//    gimbal_tx_message.StdId = 0x1ff;
     gimbal_tx_message.IDE = CAN_ID_STD;
     gimbal_tx_message.RTR = CAN_RTR_DATA;
     gimbal_tx_message.DLC = 0x08;

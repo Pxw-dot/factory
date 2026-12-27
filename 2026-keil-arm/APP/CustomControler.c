@@ -6,7 +6,7 @@ int CustomerFlag = 0;
 referee_mappingdata_t referee_mapping_data;//图传链路结构体
 CustomControler_t RxBufferData[3];
 float temp_angle[6]={0.0f,0.0f,0.0f,0.0f,0.0f,0.0f},A=0.96f,A0=0.96f,y1k=0.0f,temp_pitch1=0.0f;
-ramp_function_source_t Theta_Pitch1;//斜波函数结构体
+ramp_function_source_t Theta_Pitch1;//斜坡函数结构体
 
 extern DMA_HandleTypeDef hdma_usart10_rx;
 extern Motor_Parameters Robot_Arm_Datas;
@@ -54,41 +54,13 @@ void CustomControlerTask_F(void const * argument)
 
     while (1)
     {
-
-
-        osDelay(1);
+        osDelay(10);
     }
-    
 }
 //y1(k) = α1 * x(k) + (1-α1) * y1(k-1)（第一级）
 //y(k) = α2 * y1(k) + (1-α2) * y(k-1)（第二级，最终输出）
 void DataCombine()
 {
-//    ramp_init(&Theta_Pitch1,1.0f/30.0f,RxBufferData[2].Pitch1,Robot_Arm_Datas.Arm_Location_Now.Struct.Pitch1);
-//    ramp_calc(&Theta_Pitch1);
-//    // 数据处理 有线串口
-//    
-//    
-//    Robot_Arm_Datas.Arm_Location_Aim.Struct.Yaw       = (1.0f-A)*RxBufferData[2].Yaw+A*temp_angle[0];
-////    y1k  = (1.0f-A0)*RxBufferData[2].Pitch1+A0*temp_angle[1];
-////    Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch1    = (1.0f-A0)*y1k+A0*temp_pitch1;
-//       y1k  = (1.0f-A0)*Theta_Pitch1.out+A0*temp_angle[1];
-//       Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch1    = (1.0f-A0)*y1k+A0*temp_pitch1;
-//    Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch2    = (1.0f-A)*RxBufferData[2].Pitch2+A*temp_angle[2];
-//    Robot_Arm_Datas.Arm_Location_Aim.Struct.Roll1     = (1.0f-A)*RxBufferData[2].Roll1+A*temp_angle[3];
-//    Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch3    = (1.0f-A)*RxBufferData[2].Pitch3+A*temp_angle[4];
-//    Robot_Arm_Datas.Arm_Location_Aim.Struct.Roll2     = (1.0f-A)*RxBufferData[2].Roll2+A*temp_angle[5];
-//    
-//    temp_angle[0]=Robot_Arm_Datas.Arm_Location_Aim.Struct.Yaw;
-////    temp_angle[1]=y1k;
-////    temp_pitch1=Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch1;
-//       temp_angle[1]=y1k;
-//       temp_pitch1=Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch1;
-//    temp_angle[2]=Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch2;
-//    temp_angle[3]=Robot_Arm_Datas.Arm_Location_Aim.Struct.Roll1;
-//    temp_angle[4]=Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch3;
-//    temp_angle[5]=Robot_Arm_Datas.Arm_Location_Aim.Struct.Roll2;
-    
     //图传链路
     ramp_init(&Theta_Pitch1,1.0f/30.0f,referee_mapping_data.ext_customcontroler_data.Pitch1,Robot_Arm_Datas.Arm_Location_Now.Struct.Pitch1);
     ramp_calc(&Theta_Pitch1);

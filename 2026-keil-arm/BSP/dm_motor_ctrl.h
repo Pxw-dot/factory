@@ -19,7 +19,6 @@ typedef union
 void dm_motor_init(void);
 motor_t *motor_address_get(uint8_t i);
 
-void read_all_motor_data(motor_t *motor);
 void receive_motor_data(motor_t *motor, uint8_t *data);
 void MotorCtrlSend(void) ;
 void MotorEnableSend(void);

@@ -71,4 +71,3 @@ ctrboard-h7_imu\armtask.o: ../Algorithm/user_lib.h
 ctrboard-h7_imu\armtask.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h
 ctrboard-h7_imu\armtask.o: ..\APP\DecideTask.h
 ctrboard-h7_imu\armtask.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h
-ctrboard-h7_imu\armtask.o: ../Behavior/action_group.h

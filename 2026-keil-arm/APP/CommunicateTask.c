@@ -17,43 +17,43 @@ extern Motor_Parameters Robot_Arm_Datas;
 
 void ChassisKeyControl(Motor_Parameters *RC_datas)
 {
-//    if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_W))
-//    {vx+=2;}
-//    else if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_S))
-//    {vx-=2;}
-//    else
-//    {
-//        if(vx>0)
-//        {vx-=2;
-//         vx=vx<0?0:vx;}
-//        else if(vx<0)
-//        {vx+=2;
-//         vx=vx>0?0:vx;}
-//    }
-//    if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_A))
-//    {vy+=2;}
-//    else if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_D))
-//    {vy-=2;}
-//    else
-//    {
-//        if(vy>0)
-//        {vy-=2;
-//         vy=vy<0?0:vy;}
-//        else if(vy<0)
-//        {vy+=2;
-//         vy=vy>0?0:vy;}
-//    }
-//    if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_Q))
-//    {wz=380;}
-//    else if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_E))
-//    {wz=-380;}
-//    else
-//    {wz=0;}
-//    vx=vx>600?600:(vx<-600?-600:vx);
-//    vy=vy>600?600:(vy<-600?-600:vy);
-      vx=Robot_Arm_Datas.RC_Data->rc.ch[3];
-      vy=Robot_Arm_Datas.RC_Data->rc.ch[2];
-      wz=Robot_Arm_Datas.RC_Data->rc.ch[0];
+    if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_W))
+    {vx+=2;}
+    else if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_S))
+    {vx-=2;}
+    else
+    {
+        if(vx>0)
+        {vx-=2;
+         vx=vx<0?0:vx;}
+        else if(vx<0)
+        {vx+=2;
+         vx=vx>0?0:vx;}
+    }
+    if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_A))
+    {vy+=2;}
+    else if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_D))
+    {vy-=2;}
+    else
+    {
+        if(vy>0)
+        {vy-=2;
+         vy=vy<0?0:vy;}
+        else if(vy<0)
+        {vy+=2;
+         vy=vy>0?0:vy;}
+    }
+    if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_Q))
+    {wz=380;}
+    else if(IfKeyDown(RC_datas->RC_Data->key.v, KEY_PRESSED_OFFSET_E))
+    {wz=-380;}
+    else
+    {wz=0;}
+    vx=vx>600?600:(vx<-600?-600:vx);
+    vy=vy>600?600:(vy<-600?-600:vy);
+//      vx=Robot_Arm_Datas.RC_Data->rc.ch[3];
+//      vy=Robot_Arm_Datas.RC_Data->rc.ch[2];
+//      wz=Robot_Arm_Datas.RC_Data->rc.ch[0];
 }
 
 void CAN_cmd_TwoBoard(int16_t vx,int16_t vy,int16_t wz,int16_t Mode)

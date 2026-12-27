@@ -2,13 +2,13 @@
 #include "arm_math.h"
 
 /**
-  * @brief          Ğ±²¨º¯Êı³õÊ¼»¯(¼üÊó¿ØÖÆÊ±°´¼üÄÜ½«0/1Ö±½Ó±ä»¯ËÙ¶È¼õ»º£¬±äÎªĞ±ÆÂ)
+  * @brief          æ–œæ³¢å‡½æ•°åˆå§‹åŒ–(é”®é¼ æ§åˆ¶æ—¶æŒ‰é”®èƒ½å°†0/1ç›´æ¥å˜åŒ–é€Ÿåº¦å‡ç¼“ï¼Œå˜ä¸ºæ–œå¡)
   * @author         RM
-  * @param[in]      Ğ±²¨º¯Êı½á¹¹Ìå
-  * @param[in]      ¼ä¸ôµÄÊ±¼ä£¬µ¥Î» s
-  * @param[in]      ×î´óÖµ
-  * @param[in]      ×îĞ¡Öµ
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      æ–œæ³¢å‡½æ•°ç»“æ„ä½“
+  * @param[in]      é—´éš”çš„æ—¶é—´ï¼Œå•ä½ s
+  * @param[in]      æœ€å¤§å€¼
+  * @param[in]      æœ€å°å€¼
+  * @retval         è¿”å›ç©º
   */
 void ramp_init(ramp_function_source_t *ramp_source_type, fp32 frame_period, fp32 max, fp32 min)
 {
@@ -20,12 +20,12 @@ void ramp_init(ramp_function_source_t *ramp_source_type, fp32 frame_period, fp32
 }
 
 /**
-  * @brief          Ğ±²¨º¯Êı¼ÆËã£¬¸ù¾İÊäÈëµÄÖµ½øĞĞµş¼Ó£¬ ÊäÈëµ¥Î»Îª /s ¼´Ò»ÃëºóÔö¼ÓÊäÈëµÄÖµ
+  * @brief          æ–œæ³¢å‡½æ•°è®¡ç®—ï¼Œæ ¹æ®è¾“å…¥çš„å€¼è¿›è¡Œå åŠ ï¼Œ è¾“å…¥å•ä½ä¸º /s å³ä¸€ç§’åå¢åŠ è¾“å…¥çš„å€¼
   * @author         RM
-  * @param[in]      Ğ±²¨º¯Êı½á¹¹Ìå
-  * @param[in]      ÊäÈëÖµ
-  * @param[in]      ÂË²¨²ÎÊı
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      æ–œæ³¢å‡½æ•°ç»“æ„ä½“
+  * @param[in]      è¾“å…¥å€¼
+  * @param[in]      æ»¤æ³¢å‚æ•°
+  * @retval         è¿”å›ç©º
   */
 void ramp_calc(ramp_function_source_t *ramp_source_type, fp32 input)
 {
@@ -41,19 +41,19 @@ void ramp_calc(ramp_function_source_t *ramp_source_type, fp32 input)
     }
 }
 /*
-	Ğ±²¨£¬ÀàËÆÓÚ¼´Ò»´Îº¯Êı
-	°ÑÊäÈë³ËÒ»¸öÏµÊı£¨¿ØÖÆÖÜÆÚ£©½øĞĞÀÛ¼Ó×÷ÎªÊä³ö
-	Ö±µ½µ½´ï×î´ó£¨×îĞ¡£©Öµ
+	æ–œæ³¢ï¼Œç±»ä¼¼äºå³ä¸€æ¬¡å‡½æ•°
+	æŠŠè¾“å…¥ä¹˜ä¸€ä¸ªç³»æ•°ï¼ˆæ§åˆ¶å‘¨æœŸï¼‰è¿›è¡Œç´¯åŠ ä½œä¸ºè¾“å‡º
+	ç›´åˆ°åˆ°è¾¾æœ€å¤§ï¼ˆæœ€å°ï¼‰å€¼
 */
 
 
 /**
-  * @brief          Ò»½×µÍÍ¨ÂË²¨³õÊ¼»¯
+  * @brief          ä¸€é˜¶ä½é€šæ»¤æ³¢åˆå§‹åŒ–
   * @author         RM
-  * @param[in]      Ò»½×µÍÍ¨ÂË²¨½á¹¹Ìå
-  * @param[in]      ¼ä¸ôµÄÊ±¼ä£¬µ¥Î» s
-  * @param[in]      ÂË²¨²ÎÊı
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      ä¸€é˜¶ä½é€šæ»¤æ³¢ç»“æ„ä½“
+  * @param[in]      é—´éš”çš„æ—¶é—´ï¼Œå•ä½ s
+  * @param[in]      æ»¤æ³¢å‚æ•°
+  * @retval         è¿”å›ç©º
   */
 void first_order_filter_init(first_order_filter_type_t *first_order_filter_type, fp32 frame_period, const fp32 num[1])
 {
@@ -64,11 +64,11 @@ void first_order_filter_init(first_order_filter_type_t *first_order_filter_type,
 }
 
 /**
-  * @brief          Ò»½×µÍÍ¨ÂË²¨¼ÆËã
+  * @brief          ä¸€é˜¶ä½é€šæ»¤æ³¢è®¡ç®—
   * @author         RM
-  * @param[in]      Ò»½×µÍÍ¨ÂË²¨½á¹¹Ìå
-  * @param[in]      ¼ä¸ôµÄÊ±¼ä£¬µ¥Î» s
-  * @retval         ·µ»Ø¿Õ
+  * @param[in]      ä¸€é˜¶ä½é€šæ»¤æ³¢ç»“æ„ä½“
+  * @param[in]      é—´éš”çš„æ—¶é—´ï¼Œå•ä½ s
+  * @retval         è¿”å›ç©º
   */
 void first_order_filter_cali(first_order_filter_type_t *first_order_filter_type, fp32 input)
 {
@@ -77,22 +77,94 @@ void first_order_filter_cali(first_order_filter_type_t *first_order_filter_type,
   (first_order_filter_type->num[0] / (first_order_filter_type->num[0] + first_order_filter_type->frame_period))* 
   first_order_filter_type->out + (first_order_filter_type->frame_period / (first_order_filter_type->num[0] + first_order_filter_type->frame_period)) * first_order_filter_type->input;
 }
-//out = ÉÏÒ»´ÎµÄout * £¨¼ÓËÙÊ±¼ä/£¨¼ÓËÙÊ±¼ä+¿ØÖÆÊ±¼ä£©£© + ±¾´ÎµÄinput*£¨¿ØÖÆÊ±¼ä/£¨¼ÓËÙÊ±¼ä+¿ØÖÆÊ±¼ä£©£©
+
+/**
+  * @brief          Så‹åŠ å‡é€Ÿæ»¤æ³¢å™¨åˆå§‹åŒ–ï¼ˆå¢é‡å¼S-Curveï¼‰
+  * @param[in]      s_curve_filter_type: æ»¤æ³¢å™¨ç»“æ„ä½“æŒ‡é’ˆ
+  * @param[in]      frame_period: æ§åˆ¶å‘¨æœŸï¼Œå•ä½ s
+  * @param[in]      v_max: é€Ÿåº¦é™å¹…
+  * @param[in]      a_max: æœ€å¤§åŠ é€Ÿåº¦
+  * @param[in]      j_max: æœ€å¤§åŠ åŠ é€Ÿåº¦
+  * @retval         è¿”å›ç©º
+  */
+void s_curve_filter_init(s_curve_filter_type_t *s_curve_filter_type, fp32 frame_period, fp32 v_max, fp32 a_max, fp32 j_max)
+{
+    s_curve_filter_type->dt = frame_period;
+    s_curve_filter_type->v_max = v_max;
+    s_curve_filter_type->a_max = a_max;
+    s_curve_filter_type->j_max = j_max;
+    s_curve_filter_type->input = 0.0f;
+    s_curve_filter_type->out = 0.0f;
+    s_curve_filter_type->accel = 0.0f;
+}
+
+/**
+  * @brief          Så‹åŠ å‡é€Ÿæ»¤æ³¢å™¨è®¡ç®—ï¼Œè¾“å‡ºå¹³æ»‘åçš„é€Ÿåº¦
+  *                 åŸç†ï¼ša_safe = sqrt(2*j_max*|v_err|) æŒ‰åˆ¹è½¦è·ç¦»æ”¶æ•›é˜²æ­¢è¶…è°ƒï¼Œ
+  *                 æœŸæœ›åŠ é€Ÿåº¦è¢« a_max é™å¹…ï¼ŒåŠ é€Ÿåº¦å˜åŒ–ç‡è¢« j_max é™å¹…ï¼Œå®ç°ç¼“åŠ ç¼“å‡
+  * @param[in]      s_curve_filter_type: æ»¤æ³¢å™¨ç»“æ„ä½“æŒ‡é’ˆ
+  * @param[in]      input: ç›®æ ‡é€Ÿåº¦
+  * @retval         è¿”å›ç©º
+  */
+void s_curve_filter_calc(s_curve_filter_type_t *s_curve_filter_type, fp32 input)
+{
+    fp32 v_err, a_safe, a_des, j_des;
+
+    s_curve_filter_type->input = input;
+    v_err = input - s_curve_filter_type->out;
+
+    //ç›®æ ‡ä¸º0ä¸”è¯¯å·®è¶³å¤Ÿå°ï¼šç›´æ¥åœè½¦å½’é›¶ï¼Œä¿è¯è¾“å‡ºä¸¥æ ¼ä¸º0
+    if (input == 0.0f && Math_Abs(v_err) < S_CURVE_FILTER_STOP_EPS)
+    {
+        s_curve_filter_type->out = 0.0f;
+        s_curve_filter_type->accel = 0.0f;
+        return;
+    }
+
+    //æŒ‰åˆ¹è½¦è·ç¦»è®¡ç®—å½“å‰å…è®¸çš„æœ€å¤§åŠ é€Ÿåº¦
+    a_safe = sqrtf(2.0f * s_curve_filter_type->j_max * Math_Abs(v_err));
+    if (a_safe > s_curve_filter_type->a_max)
+    {
+        a_safe = s_curve_filter_type->a_max;
+    }
+
+    //æœŸæœ›åŠ é€Ÿåº¦æ–¹å‘ä¸é€Ÿåº¦è¯¯å·®ä¸€è‡´
+    if (v_err > 0.0f)
+    {
+        a_des = a_safe;
+    }
+    else
+    {
+        a_des = -a_safe;
+    }
+
+    //åŠ åŠ é€Ÿåº¦é™å¹…
+    j_des = (a_des - s_curve_filter_type->accel) / s_curve_filter_type->dt;
+    j_des = fp32_constrain(j_des, -s_curve_filter_type->j_max, s_curve_filter_type->j_max);
+
+    //ç§¯åˆ†æ›´æ–°åŠ é€Ÿåº¦ä¸é€Ÿåº¦
+    s_curve_filter_type->accel += j_des * s_curve_filter_type->dt;
+    s_curve_filter_type->out += s_curve_filter_type->accel * s_curve_filter_type->dt;
+
+    //é€Ÿåº¦ç¡¬é™å¹…
+    s_curve_filter_type->out = fp32_constrain(s_curve_filter_type->out, -s_curve_filter_type->v_max, s_curve_filter_type->v_max);
+}
+//out = ä¸Šä¸€æ¬¡çš„out * ï¼ˆåŠ é€Ÿæ—¶é—´/ï¼ˆåŠ é€Ÿæ—¶é—´+æ§åˆ¶æ—¶é—´ï¼‰ï¼‰ + æœ¬æ¬¡çš„input*ï¼ˆæ§åˆ¶æ—¶é—´/ï¼ˆåŠ é€Ÿæ—¶é—´+æ§åˆ¶æ—¶é—´ï¼‰ï¼‰
 /* 
-Ò»½×µÍÍ¨ÂË²¨Æ÷ÊÇÒ»ÖÖ¼òµ¥µÄÂË²¨Æ÷£¬ÓÃÓÚË¥¼õ¸ßÆµĞÅºÅ³É·Ö£¬Í¬Ê±±£ÁôµÍÆµ³É·Ö¡£ÆäÊıÑ§Ä£ĞÍ¿ÉÒÔÓÃÒÔÏÂ²î·Ö·½³Ì±íÊ¾£º
-	y[n]=¦Á*y[n-1]+(1-¦Á)*x[n]
-	y[n] ÊÇµ±Ç°Ê±¿ÌµÄÊä³öÖµ
-	y[n-1] ÊÇÉÏÒ»¸öÊ±¿ÌµÄÊä³öÖµ	
-	x[n] ÊÇµ±Ç°Ê±¿ÌµÄÊäÈëÖµ
-	¦Á ÊÇÂË²¨ÏµÊı£¬¾ö¶¨ÁËÂË²¨Æ÷µÄÆ½»¬³Ì¶È£¬¦Á µÄÖµÔÚ 0 µ½ 1 Ö®¼ä£¬Ô½½Ó½ü 1£¬ÂË²¨Æ÷µÄÏìÓ¦ËÙ¶ÈÔ½Âı£¬ÂË²¨Ğ§¹ûÔ½Ç¿
-	¦Á = num[0]/(num[0]+frame_period)
-	1-¦Á = frame_period/(num[0]+frame_period)
-	num[0]£ºÍ¨³£±íÊ¾ÂË²¨Æ÷µÄÊ±¼ä³£Êı£¬ÓëÂË²¨Æ÷µÄ½ØÖ¹ÆµÂÊÏà¹Ø¡£½Ï´óµÄnum[0]Öµ»áµ¼ÖÂÂË²¨Æ÷¶ÔÊäÈëĞÅºÅµÄ±ä»¯·´Ó¦¸üÂı£¬ÂË²¨Ğ§¹û¸üÇ¿¡£
-	frame_period£º²ÉÑùÖÜÆÚ£¬±íÊ¾Á½´Î²ÉÑùÖ®¼äµÄÊ±¼ä¼ä¸ô¡£ËüÓë²ÉÑùÆµÂÊÓĞ¹Ø
+ä¸€é˜¶ä½é€šæ»¤æ³¢å™¨æ˜¯ä¸€ç§ç®€å•çš„æ»¤æ³¢å™¨ï¼Œç”¨äºè¡°å‡é«˜é¢‘ä¿¡å·æˆåˆ†ï¼ŒåŒæ—¶ä¿ç•™ä½é¢‘æˆåˆ†ã€‚å…¶æ•°å­¦æ¨¡å‹å¯ä»¥ç”¨ä»¥ä¸‹å·®åˆ†æ–¹ç¨‹è¡¨ç¤ºï¼š
+	y[n]=Î±*y[n-1]+(1-Î±)*x[n]
+	y[n] æ˜¯å½“å‰æ—¶åˆ»çš„è¾“å‡ºå€¼
+	y[n-1] æ˜¯ä¸Šä¸€ä¸ªæ—¶åˆ»çš„è¾“å‡ºå€¼	
+	x[n] æ˜¯å½“å‰æ—¶åˆ»çš„è¾“å…¥å€¼
+	Î± æ˜¯æ»¤æ³¢ç³»æ•°ï¼Œå†³å®šäº†æ»¤æ³¢å™¨çš„å¹³æ»‘ç¨‹åº¦ï¼ŒÎ± çš„å€¼åœ¨ 0 åˆ° 1 ä¹‹é—´ï¼Œè¶Šæ¥è¿‘ 1ï¼Œæ»¤æ³¢å™¨çš„å“åº”é€Ÿåº¦è¶Šæ…¢ï¼Œæ»¤æ³¢æ•ˆæœè¶Šå¼º
+	Î± = num[0]/(num[0]+frame_period)
+	1-Î± = frame_period/(num[0]+frame_period)
+	num[0]ï¼šé€šå¸¸è¡¨ç¤ºæ»¤æ³¢å™¨çš„æ—¶é—´å¸¸æ•°ï¼Œä¸æ»¤æ³¢å™¨çš„æˆªæ­¢é¢‘ç‡ç›¸å…³ã€‚è¾ƒå¤§çš„num[0]å€¼ä¼šå¯¼è‡´æ»¤æ³¢å™¨å¯¹è¾“å…¥ä¿¡å·çš„å˜åŒ–ååº”æ›´æ…¢ï¼Œæ»¤æ³¢æ•ˆæœæ›´å¼ºã€‚
+	frame_periodï¼šé‡‡æ ·å‘¨æœŸï¼Œè¡¨ç¤ºä¸¤æ¬¡é‡‡æ ·ä¹‹é—´çš„æ—¶é—´é—´éš”ã€‚å®ƒä¸é‡‡æ ·é¢‘ç‡æœ‰å…³
 */
 
 
-//¾ø¶ÔÏŞÖÆ
+//ç»å¯¹é™åˆ¶
 void abs_limit(fp32 *num, fp32 Limit)
 {
     if (*num > Limit)
@@ -105,7 +177,7 @@ void abs_limit(fp32 *num, fp32 Limit)
     }
 }
 
-//ÅĞ¶Ï·ûºÅÎ»
+//åˆ¤æ–­ç¬¦å·ä½
 fp32 sign(fp32 value)
 {
     if (value >= 0.0f)
@@ -118,7 +190,7 @@ fp32 sign(fp32 value)
     }
 }
 
-//¸¡µãËÀÇø
+//æµ®ç‚¹æ­»åŒº
 fp32 fp32_deadline(fp32 Value, fp32 minValue, fp32 maxValue)
 {
     if (Value < maxValue && Value > minValue)
@@ -128,7 +200,7 @@ fp32 fp32_deadline(fp32 Value, fp32 minValue, fp32 maxValue)
     return Value;
 }
 
-//int26ËÀÇø
+//int26æ­»åŒº
 int16_t int16_deadline(int16_t Value, int16_t minValue, int16_t maxValue)
 {
     if (Value < maxValue && Value > minValue)
@@ -138,7 +210,7 @@ int16_t int16_deadline(int16_t Value, int16_t minValue, int16_t maxValue)
     return Value;
 }
 
-//ÏŞ·ùº¯Êı
+//é™å¹…å‡½æ•°
 fp32 fp32_constrain(fp32 Value, fp32 minValue, fp32 maxValue)
 {
     if (Value < minValue)
@@ -149,7 +221,7 @@ fp32 fp32_constrain(fp32 Value, fp32 minValue, fp32 maxValue)
         return Value;
 }
 
-//ÏŞ·ùº¯Êı
+//é™å¹…å‡½æ•°
 int16_t int16_constrain(int16_t Value, int16_t minValue, int16_t maxValue)
 {
     if (Value < minValue)
@@ -160,7 +232,7 @@ int16_t int16_constrain(int16_t Value, int16_t minValue, int16_t maxValue)
         return Value;
 }
 
-//Ñ­»·ÏŞ·ùº¯Êı
+//å¾ªç¯é™å¹…å‡½æ•°
 fp32 loop_fp32_constrain(fp32 Input, fp32 minValue, fp32 maxValue)
 {
     if (maxValue < minValue)
@@ -187,9 +259,9 @@ fp32 loop_fp32_constrain(fp32 Input, fp32 minValue, fp32 maxValue)
     return Input;
 }
 
-//»¡¶È¸ñÊ½»¯Îª-PI~PI
+//å¼§åº¦æ ¼å¼åŒ–ä¸º-PI~PI
 
-//½Ç¶È¸ñÊ½»¯Îª-180~180
+//è§’åº¦æ ¼å¼åŒ–ä¸º-180~180
 fp32 theta_format(fp32 Ang)
 {
     return loop_fp32_constrain(Ang, -180.0f, 180.0f);
@@ -197,10 +269,10 @@ fp32 theta_format(fp32 Ang)
 
 
 /**
-	* @brief ½«½Ç¶È¿ØÖÆÔÚ0 - max
-	* @param  angle,max Ò»¸öÎª×î´ó½Ç¶ÈÒ»¸öÎªµ±Ç°½Ç¶È
-  * @retval ´¦Àí¹ıµÄ½Ç¶ÈÖµ
-  * @attention	·µ»ØÊÇ¾­¹ı¼ÆËãºóÏŞÖÆÔÚ0-maxÖ®¼äµÄ
+	* @brief å°†è§’åº¦æ§åˆ¶åœ¨0 - max
+	* @param  maxä¸ºæœ€å¤§è§’åº¦,angleä¸ºå½“å‰è§’åº¦
+  * @retval å¤„ç†è¿‡çš„è§’åº¦å€¼
+  * @attention	è¿”å›æ˜¯ç»è¿‡è®¡ç®—åé™åˆ¶åœ¨0-maxä¹‹é—´çš„
   */
 float Angle_Limit (float angle ,float max)
 {
@@ -216,7 +288,7 @@ fp32 Math_Abs(fp32 x)
     return ((x > 0) ? x : -x);
 }
 
-// ³õÊ¼»¯ÖĞÖµÂË²¨Æ÷
+// åˆå§‹åŒ–ä¸­å€¼æ»¤æ³¢å™¨
 void filter_init(MedianFilter* filter) 
 {
     for(uint8_t i = 0; i < FILTER_WINDOW_SIZE; i++) 
@@ -226,22 +298,22 @@ void filter_init(MedianFilter* filter)
     filter->index = 0;
     filter->N = 0;
 }
-// ÖĞÖµÂË²¨º¯Êı
+// ä¸­å€¼æ»¤æ³¢å‡½æ•°
 uint16_t median_filter(MedianFilter* filter, uint16_t new_value) 
 {
-    // ¸üĞÂ»º³åÇø
+    // æ›´æ–°ç¼“å†²åŒº
     filter->buffer[filter->index] = new_value;
     filter->index = (filter->index + 1) % FILTER_WINDOW_SIZE;
     
     if(filter->N!=FILTER_WINDOW_SIZE)
     {return new_value;}
     
-    // ¸´ÖÆµ½ÁÙÊ±Êı×é²¢ÅÅĞò
+    // å¤åˆ¶åˆ°ä¸´æ—¶æ•°ç»„å¹¶æ’åº
     for(uint16_t i = 0; i < FILTER_WINDOW_SIZE; i++) {
         filter->sorted_buffer[i] = filter->buffer[i];
     }
     
-    // Ã°ÅİÅÅĞò
+    // å†’æ³¡æ’åº
     for(uint16_t i = 0; i < FILTER_WINDOW_SIZE-1; i++) 
     {
         for(uint16_t j = i+1; j < FILTER_WINDOW_SIZE; j++) 
@@ -254,7 +326,7 @@ uint16_t median_filter(MedianFilter* filter, uint16_t new_value)
             }
         }
     }
-    // ·µ»ØÖĞÖµ
+    // è¿”å›ä¸­å€¼
     return filter->sorted_buffer[FILTER_WINDOW_SIZE / 2];
 }
 

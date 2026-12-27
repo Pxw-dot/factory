@@ -76,8 +76,6 @@ void PID_Loop(void);
 void MotorTask_F(void *argument)
 {
 	can_filter_init();
-//	remote_control_init();
-//	local_rc_ctrl=get_remote_control_point();
     osDelay(100);
     MotorInit();
 
@@ -86,7 +84,6 @@ void MotorTask_F(void *argument)
 		PID_Loop();
 		CAN_cmd_chassis(RobotArm_PID_Speed[0].out,RobotArm_PID_Speed[3].out,RobotArm_PID_Speed[4].out,RobotArm_PID_Speed[5].out);
 		CAN_cmd_gimbal(RobotArm_PID_Speed[1].out+mg*cos(MotorAngle[1]/180.0f*PI),RobotArm_PID_Speed[2].out,0,0);
-//        CAN_cmd_damiao(2000, 2000, 2000, 2000);
         Motors_Data_Update();
         SendControlData(&Arm,30);
         if(HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_15)==0)
@@ -103,12 +100,7 @@ void MotorTask_F(void *argument)
         }
 
         HAL_UART_Transmit_IT(&huart1,(uint8_t *)&Send_pack,sizeof(Send_pack));
-//        HAL_UART_Transmit_IT(&huart1,(uint8_t*)&Arm,sizeof(Arm));
 	    osDelay(35);
-//        while (HAL_UART_GetState(&huart1) == HAL_UART_STATE_BUSY_TX) 
-//        {
-//        // 可以在这里插入osDelay(1)（如果使用RTOS），或处理其他简单任务
-//        }
 	}
 }
 
@@ -140,14 +132,6 @@ void Motors_Data_Update(void)
       fp32_constrain(&MotorAngle[i],JOINT_ANGLE_MIN[i],JOINT_ANGLE_MAX[i]);
       out[i]=MotorAngle[i];
     }
-   
-//    angle_int32[0]=-(int32_t)(MotorAngle[0]*100.0f);
-//    angle_int32[1]=(int32_t)(MotorAngle[1]*100.0f);
-//    angle_int32[2]=-(int32_t)(MotorAngle[2]*100.0f);
-//    angle_int32[3]=-(int32_t)(MotorAngle[3]*100.0f);
-//    angle_int32[4]=-(int32_t)(MotorAngle[4]*100.0f);
-//    angle_int32[5]=(int32_t)(MotorAngle[5]*100.0f);
-//    angle_int32[6]=1;
 
     Arm.yaw=-MotorAngle[0];
     Arm.pitch1=MotorAngle[1];

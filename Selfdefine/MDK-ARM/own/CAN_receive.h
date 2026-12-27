@@ -33,19 +33,6 @@ typedef struct
 	int ecd_SUM;   // 总编码值
 	int Last_ecd;  // 上一次的编码值
 	int ecd_error; // 编码值变化量
-//	int16_t	 	speed_rpm;
-//    int16_t  	real_current;
-//    int16_t  	given_current;
-//    uint8_t  	hall;
-//	uint16_t 	angle;				//abs angle range:[0,8191]
-//	uint16_t 	last_angle;	//abs angle range:[0,8191]
-//	uint16_t	offset_angle;
-//	int32_t		round_cnt;
-//	int32_t		total_angle;
-//	uint8_t			buf_idx;
-//	int16_t			angle_buf[FILTER_BUF_LEN];
-//	int16_t			fited_angle;
-//	uint32_t			msg_cnt;
 } motor_measure_t;
 /**
   * @brief          发送电机控制电流(0x205,0x206,0x207,0x208)

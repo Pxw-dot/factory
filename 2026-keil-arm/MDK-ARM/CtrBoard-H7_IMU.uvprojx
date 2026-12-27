@@ -1597,11 +1597,6 @@
           <GroupName>Algorithm</GroupName>
           <Files>
             <File>
-              <FileName>MahonyAHRS.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Algorithm\MahonyAHRS.c</FilePath>
-            </File>
-            <File>
               <FileName>pid.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Algorithm\pid.c</FilePath>
@@ -1666,16 +1661,6 @@
               <FileType>5</FileType>
               <FilePath>..\APP\CommunicateTask.h</FilePath>
             </File>
-            <File>
-              <FileName>action_task.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\APP\action_task.c</FilePath>
-            </File>
-            <File>
-              <FileName>action_task.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\APP\action_task.h</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>
@@ -1690,16 +1675,6 @@
               <FileName>ArmBehavior.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\Behavior\ArmBehavior.h</FilePath>
-            </File>
-            <File>
-              <FileName>action_group.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Behavior\action_group.c</FilePath>
-            </File>
-            <File>
-              <FileName>action_group.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\Behavior\action_group.h</FilePath>
             </File>
           </Files>
         </Group>

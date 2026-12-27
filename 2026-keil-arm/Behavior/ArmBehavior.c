@@ -1,7 +1,6 @@
 #include "ArmBehavior.h"
 #include "dm_motor_drv.h"
 #include "math.h"
-//#include "CustomControler.h"
 
 Motor_Parameters Robot_Arm_Datas;
 float T1=0.0f,T2=0.0f;
@@ -123,14 +122,7 @@ void Motors_Data_Update(void)
         Robot_Arm_Datas.All[i].ecd_SUM += Robot_Arm_Datas.All[i].ecd_error;
         Robot_Arm_Datas.All[i].Last_ecd = Robot_Arm_Datas.All[i].DM_Revice_MotorData->para.pos;
     }
-//     for (int i = 0; i < 4; i++)
-//     {
-//         Robot_Arm_Datas.All[i].ecd_error = Robot_Arm_Datas.All[i].DM_Revice_MotorData->para.pos - Robot_Arm_Datas.All[i].Last_ecd;
-//         Robot_Arm_Datas.All[i].ecd_error = Robot_Arm_Datas.All[i].ecd_error > 12.5 ? Robot_Arm_Datas.All[i].ecd_error - 25.0 : Robot_Arm_Datas.All[i].ecd_error;
-//         Robot_Arm_Datas.All[i].ecd_error = Robot_Arm_Datas.All[i].ecd_error < -12.5 ? Robot_Arm_Datas.All[i].ecd_error + 25.0 : Robot_Arm_Datas.All[i].ecd_error;
-//         Robot_Arm_Datas.All[i].ecd_SUM += Robot_Arm_Datas.All[i].ecd_error;
-//         Robot_Arm_Datas.All[i].Last_ecd = Robot_Arm_Datas.All[i].DM_Revice_MotorData->para.pos;
-//     }
+
     for (int i = 0; i < 2; i++)
     {
     Robot_Arm_Datas.All[4+i].ecd_error = Robot_Arm_Datas.All[4+i].DJI_Revice_MotorData->ecd - Robot_Arm_Datas.All[4+i].Last_ecd;
@@ -170,7 +162,6 @@ void PID_Loop(void)
     PID_calc(&RobotArm_PID_Position[0], Robot_Arm_Datas.Arm_Location_Now.Struct.Yaw, Robot_Arm_Datas.Arm_Location_Aim.Struct.Yaw);
     PID_calc(&RobotArm_PID_Position[1], Robot_Arm_Datas.Arm_Location_Now.Struct.Pitch1, Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch1);
     PID_calc(&RobotArm_PID_Position[2], Robot_Arm_Datas.Arm_Location_Now.Struct.Pitch2, Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch2);
-    // PID_calc(&RobotArm_PID_Position[3], Robot_Arm_Datas.Arm_Location_Now.Struct.Roll1, Robot_Arm_Datas.Arm_Location_Aim.Struct.Roll1);
     PID_calc(&RobotArm_PID_Position[4], Robot_Arm_Datas.Arm_Location_Now.Struct.Pitch3, Robot_Arm_Datas.Arm_Location_Aim.Struct.Pitch3);
     PID_calc(&RobotArm_PID_Position[5], Robot_Arm_Datas.Arm_Location_Now.Struct.Roll2, Robot_Arm_Datas.Arm_Location_Aim.Struct.Roll2);
     PID_calc(&RobotArm_PID_Position[6], Robot_Arm_Datas.Arm_Location_Now.Struct.grip, Robot_Arm_Datas.Arm_Location_Aim.Struct.grip);
@@ -180,11 +171,9 @@ void PID_Loop(void)
     motor[MotorYaw].ctrl.tor_set = PID_calc(&RobotArm_PID_Speed[0], Robot_Arm_Datas.All[0].DM_Revice_MotorData->para.vel, RobotArm_PID_Position[0].out);
     motor[MotorPitch1].ctrl.tor_set = PID_calc(&RobotArm_PID_Speed[1], Robot_Arm_Datas.All[1].DM_Revice_MotorData->para.vel, RobotArm_PID_Position[1].out);
     motor[MotorPitch2].ctrl.tor_set = PID_calc(&RobotArm_PID_Speed[2], Robot_Arm_Datas.All[2].DM_Revice_MotorData->para.vel, RobotArm_PID_Position[2].out);
-    // motor[MotorRoll1].ctrl.tor_set = PID_calc(&RobotArm_PID_Speed[3], Robot_Arm_Datas.All[3].DM_Revice_MotorData->para.vel, RobotArm_PID_Position[3].out);
     PID_calc(&RobotArm_PID_Speed[4], Robot_Arm_Datas.All[4].DJI_Revice_MotorData->rpm, RobotArm_PID_Position[4].out);
     PID_calc(&RobotArm_PID_Speed[5], Robot_Arm_Datas.All[5].DJI_Revice_MotorData->rpm, RobotArm_PID_Position[5].out);
-//    if(Robot_Arm_Datas.RobotArm_Mode==ROBOTARM_CUSTOMER)
-//    {motor[MotorGrip].ctrl.tor_set = Robot_Arm_Datas.RC_Data->rc.ch[RC_CHANNEL_RV]/660.0f;}
+
 
     //4310位置速度模式设置
     motor[MotorRoll1].ctrl.pos_set = (Robot_Arm_Datas.Arm_Location_Aim.Struct.Roll1 /180.0f)*PI;
@@ -203,11 +192,6 @@ void PID_Loop(void)
         T1=m1g*d1*cos(theta1)+m2g*l1*cos(theta1)-m2g*d2*cos(theta2-theta1);
         motor[MotorPitch1].ctrl.tor_set-=T1;
         motor[MotorPitch2].ctrl.tor_set+=T2;
-        
-//        motor[MotorPitch1].ctrl.tor_set=-T1;
-//        motor[MotorPitch1].ctrl.tor_set=0;
-//        motor[MotorPitch2].ctrl.tor_set=T2;
-    
 }
 
 //电机闭环控制
@@ -237,13 +221,8 @@ void Motors_Control_Send(void)
         MotorEnableSend();
         EnableFlag = 1;
     }
-//    motor[MotorYaw].ctrl.tor_set=0;
-//    motor[MotorPitch1].ctrl.tor_set=0;
-//    motor[MotorPitch2].ctrl.tor_set=0;
-//    motor[MotorGrip].ctrl.tor_set =0;
     MotorCtrlSend();//DM电机发送扭矩
     CAN_cmd_chassis(RobotArm_PID_Speed[4].out,RobotArm_PID_Speed[5].out);//DJI电机发送电流
-//    CAN_cmd_chassis(0,0);
 }
 
 //电机失能

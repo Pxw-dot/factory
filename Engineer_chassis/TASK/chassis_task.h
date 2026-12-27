@@ -10,167 +10,177 @@
 #define HALF_MAX_SPEED  1.80f
 #define MAX_SPEED		3.50f
 
-/* --------------------------------------yawÖá-------------------------------------------------*/
+/* --------------------------------------yawè½´-------------------------------------------------*/
 
 #define YAW_ANGLE_PID_KP                 30.0f
 #define YAW_ANGLE_PID_KI                 0.05f
 #define YAW_ANGLE_PID_KD                 15.0f
-#define YAW_PID_MAX_OUT            7.0f //×î´óÊä³öÖµ
+#define YAW_PID_MAX_OUT            7.0f //æœ€å¤§è¾“å‡ºå€¼
 #define YAW_PID_MAX_IOUT           0.5f
 
 #define YAW_SPEED_PID_KP                 100.0f
 #define YAW_SPEED_PID_KI                 1.0f
 #define YAW_SPEED_PID_KD                 0.0f
-#define YAW_SPEED_PID_MAX_OUT            10000.0f //×î´óÊä³öÖµ
+#define YAW_SPEED_PID_MAX_OUT            10000.0f //æœ€å¤§è¾“å‡ºå€¼
 #define YAW_SPEED_PID_MAX_IOUT           100.0f
 
-/* --------------------------------------¶æÂÖ1-------------------------------------------------*/
-//Çı¶¯µç»úËÙ¶È»·
+/* --------------------------------------èˆµè½®1-------------------------------------------------*/
+//é©±åŠ¨ç”µæœºé€Ÿåº¦ç¯
 #define DRIVE_MOTOR1_SPEED_PID_KP                 20000.0f //30000.0f
 #define DRIVE_MOTOR1_SPEED_PID_KI                 200.0f
 #define DRIVE_MOTOR1_SPEED_PID_KD                 0.0f
-#define DRIVE_MOTOR1_SPEED_PID_MAX_OUT            16384.0f //×î´óÊä³öÖµ
-#define DRIVE_MOTOR1_SPEED_PID_MAX_IOUT           0.0f //2000.0f //×î´óÊä³öµçÁ÷
+#define DRIVE_MOTOR1_SPEED_PID_MAX_OUT            16384.0f //æœ€å¤§è¾“å‡ºå€¼
+#define DRIVE_MOTOR1_SPEED_PID_MAX_IOUT           0.0f //2000.0f //æœ€å¤§è¾“å‡ºç”µæµ
 
 
-//º½Ïòµç»ú½Ç¶È»·
+//èˆªå‘ç”µæœºè§’åº¦ç¯
 #define COURSE_MOTOR1_ANGLE_PID_KP                 	7.0f//9.0f
 #define COURSE_MOTOR1_ANGLE_PID_KI                	0.07f
 #define COURSE_MOTOR1_ANGLE_PID_KD                 	3.5f
-#define COURSE_MOTOR1_ANGLE_PID_MAX_OUT							358.0f //×î´óÊä³ö½Ç¶È
+#define COURSE_MOTOR1_ANGLE_PID_MAX_OUT							358.0f //æœ€å¤§è¾“å‡ºè§’åº¦
 #define COURSE_MOTOR1_ANGLE_PID_MAX_IOUT						2.0f			
 
 
 
-//º½Ïòµç»úËÙ¶È»·
+//èˆªå‘ç”µæœºé€Ÿåº¦ç¯
 #define COURSE_MOTOR1_SPEED_PID_KP                 	100.0f
 #define COURSE_MOTOR1_SPEED_PID_KI                	1.0f
 #define COURSE_MOTOR1_SPEED_PID_KD                 	0.0f
-#define COURSE_MOTOR1_SPEED_PID_MAX_OUT							15000.0f//×î´óÊä³öËÙ¶È   -30000  -   30000
+#define COURSE_MOTOR1_SPEED_PID_MAX_OUT							15000.0f//æœ€å¤§è¾“å‡ºé€Ÿåº¦   -30000  -   30000
 #define COURSE_MOTOR1_SPEED_PID_MAX_IOUT						1000.0f			
 
-/* --------------------------------------¶æÂÖ2-------------------------------------------------*/
-//Çı¶¯µç»úËÙ¶È»·
+/* --------------------------------------èˆµè½®2-------------------------------------------------*/
+//é©±åŠ¨ç”µæœºé€Ÿåº¦ç¯
 #define DRIVE_MOTOR2_SPEED_PID_KP                 20000.0f //30000.0f
 #define DRIVE_MOTOR2_SPEED_PID_KI                 200.0f
 #define DRIVE_MOTOR2_SPEED_PID_KD                 0.0f
-#define DRIVE_MOTOR2_SPEED_PID_MAX_OUT            16384.0f //×î´óÊä³öÖµ
-#define DRIVE_MOTOR2_SPEED_PID_MAX_IOUT           0.0f //3000.0f //×î´óÊä³öµçÁ÷
+#define DRIVE_MOTOR2_SPEED_PID_MAX_OUT            16384.0f //æœ€å¤§è¾“å‡ºå€¼
+#define DRIVE_MOTOR2_SPEED_PID_MAX_IOUT           0.0f //3000.0f //æœ€å¤§è¾“å‡ºç”µæµ
 
 
-//º½Ïòµç»ú½Ç¶È»·
+//èˆªå‘ç”µæœºè§’åº¦ç¯
 #define COURSE_MOTOR2_ANGLE_PID_KP                 	7.0f//8.0f//20
 #define COURSE_MOTOR2_ANGLE_PID_KI                	0.07f
 #define COURSE_MOTOR2_ANGLE_PID_KD                 	3.5f
-#define COURSE_MOTOR2_ANGLE_PID_MAX_OUT							358.0f //×î´óÊä³ö½Ç¶È
+#define COURSE_MOTOR2_ANGLE_PID_MAX_OUT							358.0f //æœ€å¤§è¾“å‡ºè§’åº¦
 #define COURSE_MOTOR2_ANGLE_PID_MAX_IOUT						2.0f			
 
 
 
-//º½Ïòµç»úËÙ¶È»·
+//èˆªå‘ç”µæœºé€Ÿåº¦ç¯
 #define COURSE_MOTOR2_SPEED_PID_KP                 	100.0f
 #define COURSE_MOTOR2_SPEED_PID_KI                	1.0f
 #define COURSE_MOTOR2_SPEED_PID_KD                 	0.0f
-#define COURSE_MOTOR2_SPEED_PID_MAX_OUT							15000.0f//×î´óÊä³öËÙ¶È   -30000  -   30000
+#define COURSE_MOTOR2_SPEED_PID_MAX_OUT							15000.0f//æœ€å¤§è¾“å‡ºé€Ÿåº¦   -30000  -   30000
 #define COURSE_MOTOR2_SPEED_PID_MAX_IOUT						1000.0f		
-/* --------------------------------------¶æÂÖ3-------------------------------------------------*/
-//Çı¶¯µç»úËÙ¶È»·
+/* --------------------------------------èˆµè½®3-------------------------------------------------*/
+//é©±åŠ¨ç”µæœºé€Ÿåº¦ç¯
 #define DRIVE_MOTOR3_SPEED_PID_KP                 20000.0f //30000.0f
 #define DRIVE_MOTOR3_SPEED_PID_KI                 200.0f
 #define DRIVE_MOTOR3_SPEED_PID_KD                 0.0f
-#define DRIVE_MOTOR3_SPEED_PID_MAX_OUT            16384.0f //×î´óÊä³öÖµ
-#define DRIVE_MOTOR3_SPEED_PID_MAX_IOUT           0.0f //3000.0f //×î´óÊä³öµçÁ÷
+#define DRIVE_MOTOR3_SPEED_PID_MAX_OUT            16384.0f //æœ€å¤§è¾“å‡ºå€¼
+#define DRIVE_MOTOR3_SPEED_PID_MAX_IOUT           0.0f //3000.0f //æœ€å¤§è¾“å‡ºç”µæµ
 
 
-//º½Ïòµç»ú½Ç¶È»·
+//èˆªå‘ç”µæœºè§’åº¦ç¯
 #define COURSE_MOTOR3_ANGLE_PID_KP                 	7.0f//6.50f//35
 #define COURSE_MOTOR3_ANGLE_PID_KI                	0.07f
 #define COURSE_MOTOR3_ANGLE_PID_KD                 	3.5f
-#define COURSE_MOTOR3_ANGLE_PID_MAX_OUT							358.0f //×î´óÊä³ö½Ç¶È
+#define COURSE_MOTOR3_ANGLE_PID_MAX_OUT							358.0f //æœ€å¤§è¾“å‡ºè§’åº¦
 #define COURSE_MOTOR3_ANGLE_PID_MAX_IOUT						2.0f			
 
 
 
-//º½Ïòµç»úËÙ¶È»·
+//èˆªå‘ç”µæœºé€Ÿåº¦ç¯
 #define COURSE_MOTOR3_SPEED_PID_KP                 	100.0f
 #define COURSE_MOTOR3_SPEED_PID_KI                	1.0f
 #define COURSE_MOTOR3_SPEED_PID_KD                 	0.0f
-#define COURSE_MOTOR3_SPEED_PID_MAX_OUT							15000.0f//×î´óÊä³öËÙ¶È   -30000  -   30000
+#define COURSE_MOTOR3_SPEED_PID_MAX_OUT							15000.0f//æœ€å¤§è¾“å‡ºé€Ÿåº¦   -30000  -   30000
 #define COURSE_MOTOR3_SPEED_PID_MAX_IOUT						1000.0f		
-/* --------------------------------------¶æÂÖ4-------------------------------------------------*/
-//Çı¶¯µç»úËÙ¶È»·
+/* --------------------------------------èˆµè½®4-------------------------------------------------*/
+//é©±åŠ¨ç”µæœºé€Ÿåº¦ç¯
 #define DRIVE_MOTOR4_SPEED_PID_KP                 20000.0f //30000.0f
 #define DRIVE_MOTOR4_SPEED_PID_KI                 300.0f
 #define DRIVE_MOTOR4_SPEED_PID_KD                 0.0f
-#define DRIVE_MOTOR4_SPEED_PID_MAX_OUT            16384.0f //×î´óÊä³öÖµ
-#define DRIVE_MOTOR4_SPEED_PID_MAX_IOUT           0.0f //500.0f //×î´óÊä³öµçÁ÷
+#define DRIVE_MOTOR4_SPEED_PID_MAX_OUT            16384.0f //æœ€å¤§è¾“å‡ºå€¼
+#define DRIVE_MOTOR4_SPEED_PID_MAX_IOUT           0.0f //500.0f //æœ€å¤§è¾“å‡ºç”µæµ
 
 
-//º½Ïòµç»ú½Ç¶È»·
+//èˆªå‘ç”µæœºè§’åº¦ç¯
 #define COURSE_MOTOR4_ANGLE_PID_KP                 	7.0f
 #define COURSE_MOTOR4_ANGLE_PID_KI                	0.07f
 #define COURSE_MOTOR4_ANGLE_PID_KD                 	3.5f
-#define COURSE_MOTOR4_ANGLE_PID_MAX_OUT							358.0f //×î´óÊä³ö½Ç¶È
+#define COURSE_MOTOR4_ANGLE_PID_MAX_OUT							358.0f //æœ€å¤§è¾“å‡ºè§’åº¦
 #define COURSE_MOTOR4_ANGLE_PID_MAX_IOUT						2.0f			
 
 
 
-//º½Ïòµç»úËÙ¶È»·
+//èˆªå‘ç”µæœºé€Ÿåº¦ç¯
 #define COURSE_MOTOR4_SPEED_PID_KP                 	100.0f
 #define COURSE_MOTOR4_SPEED_PID_KI                	1.0f
 #define COURSE_MOTOR4_SPEED_PID_KD                 	0.0f
-#define COURSE_MOTOR4_SPEED_PID_MAX_OUT							15000.0f//×î´óÊä³öËÙ¶È   -30000  -   30000
+#define COURSE_MOTOR4_SPEED_PID_MAX_OUT							15000.0f//æœ€å¤§è¾“å‡ºé€Ÿåº¦   -30000  -   30000
 #define COURSE_MOTOR4_SPEED_PID_MAX_IOUT						1000.0f
-//Ê±¼ä³£Êı£¬ÓëÂË²¨Æ÷µÄ½ØÖ¹ÆµÂÊÏà¹Ø£¬Ô½´ó£¬ÂË²¨Ğ§¹ûÔ½ºÃ
+//æ—¶é—´å¸¸æ•°ï¼Œä¸æ»¤æ³¢å™¨çš„æˆªæ­¢é¢‘ç‡ç›¸å…³ï¼Œè¶Šå¤§ï¼Œæ»¤æ³¢æ•ˆæœè¶Šå¥½
 #define CHASSIS_ACCEL_X_NUM 0.01666667//0.1666666667f
 #define CHASSIS_ACCEL_Y_NUM 0.01666667//0.1666666667f
 #define CHASSIS_ACCEL_W_NUM 0.01666667//0.1666666667f
-//²ÉÑùÊ±¼ä£¬ÓëÈÎÎñ¿ØÖÆÊ±¼äÒ»ÖÂ1ms
+//é‡‡æ ·æ—¶é—´ï¼Œä¸ä»»åŠ¡æ§åˆ¶æ—¶é—´ä¸€è‡´1ms
 #define CHASSIS_CONTROL_TIME 0.001f   
 #define CHASSIS_CONTROL_TIME_W 0.001f 
 
 #define NORMAL_MAX_CHASSIS_SPEED_X 3.597498f
 #define NORMAL_MAX_CHASSIS_SPEED_Y 3.597498f
 #define NORMAL_MAX_CHASSIS_SPEED_W 3.597498f
-//µç»úÂëÅÌÖµ×î´óÒÔ¼°ÖĞÖµ
+
+/* --------------------------------------Så‹åŠ å‡é€Ÿ--------------------------------------*/
+//æ§åˆ¶å‘¨æœŸï¼šchassis_taskä¸»å¾ªç¯å«2æ¬¡osDelay(1)ï¼Œå®é™…çº¦2msï¼ˆè‹¥ä¿®æ”¹ä»»åŠ¡æ—¶åºè¯·åŒæ­¥ä¿®æ”¹ï¼‰
+#define CHASSIS_S_CURVE_DT          0.002f
+//é€Ÿåº¦é™å¹… m/sï¼ˆä¸ç°æœ‰ç›®æ ‡é€Ÿåº¦é™å¹…ä¸€è‡´ï¼Œä»…ä½œå®‰å…¨å…œåº•ï¼‰
+#define CHASSIS_S_CURVE_V_MAX       NORMAL_MAX_CHASSIS_SPEED_X
+//æœ€å¤§åŠ é€Ÿåº¦ m/s^2ï¼šå†³å®šåŠ å‡é€Ÿå¿«æ…¢ï¼Œä¸»è¦æ‰‹æ„Ÿå‚æ•°
+#define CHASSIS_S_CURVE_A_MAX       2.0f
+//æœ€å¤§åŠ åŠ é€Ÿåº¦ m/s^3ï¼šå†³å®šåŠ é€Ÿåº¦å˜åŒ–çš„å¹³é¡ºç¨‹åº¦ï¼ˆ0åˆ°a_maxæ‰€éœ€æ—¶é—´çº¦ a_max/j_maxï¼‰
+#define CHASSIS_S_CURVE_J_MAX       5.0f
+//ç”µæœºç ç›˜å€¼æœ€å¤§ä»¥åŠä¸­å€¼
 #define HALF_ECD_RANGE  4096
 #define ECD_RANGE       8191
 #define MOTOR_ECD_TO_RAD 0.0439453125f
-//1:14¼õËÙ±È
+//1:14å‡é€Ÿæ¯”
 #define M3508_MOTOR_RPM_TO_VECTOR 	WHEEL_CIRCUMFERENCE/60.0f/14	
 #define CHASSIS_MOTOR_RPM_TO_VECTOR_SEN M3508_MOTOR_RPM_TO_VECTOR
 
-//ÂÖ×Ó°ë¾¶  m 
+//è½®å­åŠå¾„  m 
 #define WHEEL_HALF_SIZE 	0.054f
 
-//ÂÖ×ÓÖÜ³¤	m
+//è½®å­å‘¨é•¿	m
 #define WHEEL_CIRCUMFERENCE				WHEEL_HALF_SIZE*2*3.1415926f  
-//ÂÖ¾à300mm 0.3m
+//è½®è·300mm 0.3m
 #define TRACK_WIDTH							0.3f
-//Öá¾à300mm 0.3m
+//è½´è·300mm 0.3m
 #define WHEEL_BASE							0.3f
 
-//Ğ¡ÍÓÂİ°ë¾¶ m ³µÌåÊÇÕı·½ĞÎÔòÖ±½Ó¡Á1.414
+//å°é™€èºåŠå¾„ m è½¦ä½“æ˜¯æ­£æ–¹å½¢åˆ™ç›´æ¥Ã—1.414
 #define MOTOR_DISTANCE_TO_CENTER 	WHEEL_BASE/2.0f*1.414f
 
-//Ğ¡ÍÓÂİÖÜ³¤
+//å°é™€èºå‘¨é•¿
 #define SMALL_TOP_CIRCUMFERENCE	 	MOTOR_DISTANCE_TO_CENTER*2*3.1415926f		
 
 #define CHASSIS_X_CHANNEL 3
 #define CHASSIS_Y_CHANNEL 2
 #define CHASSIS_W_CHANNEL 0
 
-//Ò¡¸ËËÀÇø
+//æ‘‡æ†æ­»åŒº
 #define CHASSIS_RC_DEADLINE 50
 
-//¼õËÙ±È14£¬rpm: È¦/min
-//Ò£¿ØÆ÷Ç°½øÒ¡¸Ë£¨max 660£©×ª»¯³É³µÌåÇ°½øËÙ¶È£¨m/s£©µÄ±ÈÀı	
+//å‡é€Ÿæ¯”14ï¼Œrpm: åœˆ/min
+//é¥æ§å™¨å‰è¿›æ‘‡æ†ï¼ˆmax 660ï¼‰è½¬åŒ–æˆè½¦ä½“å‰è¿›é€Ÿåº¦ï¼ˆm/sï¼‰çš„æ¯”ä¾‹	
 #define CHASSIS_VX_RC_SEN            0.0054507f
 
-//Ò£¿ØÆ÷×óÓÒÒ¡¸Ë£¨max 660£©×ª»¯³É³µÌå×óÓÒËÙ¶È£¨m/s£©µÄ±ÈÀı
+//é¥æ§å™¨å·¦å³æ‘‡æ†ï¼ˆmax 660ï¼‰è½¬åŒ–æˆè½¦ä½“å·¦å³é€Ÿåº¦ï¼ˆm/sï¼‰çš„æ¯”ä¾‹
 #define CHASSIS_VY_RC_SEN 					 0.0054507f
 
-//²»¸úËæÔÆÌ¨µÄÊ±ºò Ò£¿ØÆ÷µÄyawÒ£¸Ë£¨max 660£©×ª»¯³É³µÌåĞı×ªËÙ¶ÈµÄ±ÈÀı
+//ä¸è·Ÿéšäº‘å°çš„æ—¶å€™ é¥æ§å™¨çš„yawé¥æ†ï¼ˆmax 660ï¼‰è½¬åŒ–æˆè½¦ä½“æ—‹è½¬é€Ÿåº¦çš„æ¯”ä¾‹
 #define CHASSIS_WZ_RC_SEN 					 0.0054507f
 	
 typedef struct
@@ -185,19 +195,13 @@ typedef struct
 
 typedef enum
 {
-  CHASSIS_VECTOR_DIRECTION_FOLLOW_GIMBAL_YAW,   //chassis will follow yaw gimbal motor relative angle.µ×ÅÌ»á¸úËæÔÆÌ¨Ïà¶Ô½Ç¶È
-  CHASSIS_VECTOR_TOP_FOLLOW_GIMBAL_YAW,  //chassis will have yaw angle(chassis_yaw) close-looped control.µ×ÅÌÓĞµ×ÅÌ½Ç¶È¿ØÖÆ±Õ»·
-  CHASSIS_VECTOR_ALONE,									// µ×ÅÌ²»¸úËæyaw
+  CHASSIS_VECTOR_DIRECTION_FOLLOW_GIMBAL_YAW,   //chassis will follow yaw gimbal motor relative angle.åº•ç›˜ä¼šè·Ÿéšäº‘å°ç›¸å¯¹è§’åº¦
   CHASSIS_VECTOR_ZERO_FORCE,                 //control-current will be sent to CAN bus derectly.
-	CHASSIS_VECTOR_RADAR,								//×Ô¶¯Ä£Ê½£¬¸úËæÀ×´ïÊı¾İ
-	CHASSIS_VECTOR_BUILD_MAP,
-	CHASSIS_VECTOR_FLY,									//·ÉÆÂ
-	
 } chassis_mode_e;
 
 typedef struct
 {
-  const motor_measure_t *chassis_motor_measure;//µç»úÊı¾İ·´À¡Öµ
+  const motor_measure_t *chassis_motor_measure;//ç”µæœºæ•°æ®åé¦ˆå€¼
   fp32 accel;
   fp32 speed;
   fp32 speed_set;
@@ -206,51 +210,51 @@ typedef struct
 
 typedef struct
 {
-	const Remote_Info_Typedef *chassis_RC;               					//µ×ÅÌÊ¹ÓÃµÄÒ£¿ØÆ÷Ö¸Õë, the point to remote control
-  chassis_motor_t motor_chassis[8];          					//chassis motor data.µ×ÅÌµç»úÊı¾İ
-	const bmi088_real_data_t *chassis_bmi088_data;     										//»ñÈ¡ÍÓÂİÒÇ½âËã³öµÄÅ·À­½ÇÖ¸Õë
-	const gimbal_data_t *get_gimbal_data;								//µ×ÅÌ»ñµÃÔÆÌ¨Êı¾İ
-  pid_type_def chassis_drive_speed_pid[4];             //Çı¶¯µç»úËÙ¶Èpid
-  pid_type_def chassis_course_angle_pid[4];            //º½Ïòµç»ú½Ç¶Èpid
-  pid_type_def chassis_course_speed_pid[4];						 //º½Ïòµç»úËÙ¶Èpid	
+	const Remote_Info_Typedef *chassis_RC;               					//åº•ç›˜ä½¿ç”¨çš„é¥æ§å™¨æŒ‡é’ˆ, the point to remote control
+  chassis_motor_t motor_chassis[8];          					//chassis motor data.åº•ç›˜ç”µæœºæ•°æ®
+	const bmi088_real_data_t *chassis_bmi088_data;     										//è·å–é™€èºä»ªè§£ç®—å‡ºçš„æ¬§æ‹‰è§’æŒ‡é’ˆ
+	const gimbal_data_t *get_gimbal_data;								//åº•ç›˜è·å¾—äº‘å°æ•°æ®
+  pid_type_def chassis_drive_speed_pid[4];             //é©±åŠ¨ç”µæœºé€Ÿåº¦pid
+  pid_type_def chassis_course_angle_pid[4];            //èˆªå‘ç”µæœºè§’åº¦pid
+  pid_type_def chassis_course_speed_pid[4];						 //èˆªå‘ç”µæœºé€Ÿåº¦pid	
   pid_type_def yaw_pid;
   pid_type_def J8009P_pid;
 	
-  first_order_filter_type_t chassis_cmd_slow_set_vx;  //Ò»½×µÍÍ¨ÂË²¨¼õ»ºÉè¶¨Öµ
-  first_order_filter_type_t chassis_cmd_slow_set_vy;  //Ò»½×µÍÍ¨ÂË²¨¼õ»ºÉè¶¨Öµ
-  first_order_filter_type_t chassis_cmd_slow_set_wz;  //Ò»½×µÍÍ¨ÂË²¨¼õ»ºÉè¶¨Öµ
+  s_curve_filter_type_t chassis_cmd_slow_set_vx;  //Så‹åŠ å‡é€Ÿæ»¤æ³¢å‡ç¼“è®¾å®šå€¼
+  s_curve_filter_type_t chassis_cmd_slow_set_vy;  //Så‹åŠ å‡é€Ÿæ»¤æ³¢å‡ç¼“è®¾å®šå€¼
+  s_curve_filter_type_t chassis_cmd_slow_set_wz;  //Så‹åŠ å‡é€Ÿæ»¤æ³¢å‡ç¼“è®¾å®šå€¼
 	
-	fp32 course_angle[4];																//6020½Ç¶È 
-  fp32 course_set_angle[4];       										//6020×îÖÕÉè¶¨½Ç¶È
-	fp32 course_set_last_angle[4];       								//6020ÉÏ´ÎÉè¶¨½Ç¶È
-  fp32 drive_set_speed[4]; 														//3508×îÖÕ¼ÆËã³öµÄËÙ¶È	
+	fp32 course_angle[4];																//6020è§’åº¦ 
+  fp32 course_set_angle[4];       										//6020æœ€ç»ˆè®¾å®šè§’åº¦
+	fp32 course_set_last_angle[4];       								//6020ä¸Šæ¬¡è®¾å®šè§’åº¦
+  fp32 drive_set_speed[4]; 														//3508æœ€ç»ˆè®¡ç®—å‡ºçš„é€Ÿåº¦	
 
 	
-  chassis_mode_e chassis_mode;               					//µ×ÅÌ¿ØÖÆ×´Ì¬»ú
-  chassis_mode_e last_chassis_mode;          					//µ×ÅÌÉÏ´Î¿ØÖÆ×´Ì¬»ú
+  chassis_mode_e chassis_mode;               					//åº•ç›˜æ§åˆ¶çŠ¶æ€æœº
+  chassis_mode_e last_chassis_mode;          					//åº•ç›˜ä¸Šæ¬¡æ§åˆ¶çŠ¶æ€æœº
 	fp32 vx_set;																				// m/s
 	fp32 vy_set;																				// m/s
 	fp32 wz_set;																				// m/s
 	fp32 wz_rad;																				// rad/s
 	
 	
-	fp32 vx_max_speed;  //Ç°½ø·½Ïò×î´óËÙ¶È µ¥Î»m/s
-  fp32 vx_min_speed;  //ºóÍË·½Ïò×î´óËÙ¶È µ¥Î»m/s
-  fp32 vy_max_speed;  //×ó·½Ïò×î´óËÙ¶È µ¥Î»m/s
-  fp32 vy_min_speed;  //ÓÒ·½Ïò×î´óËÙ¶È µ¥Î»m/s
-  fp32 wz_max_speed;  //×ó·½Ïò×î´óËÙ¶È µ¥Î»m/s
-  fp32 wz_min_speed;  //ÓÒ·½Ïò×î´óËÙ¶È µ¥Î»m/s
+	fp32 vx_max_speed;  //å‰è¿›æ–¹å‘æœ€å¤§é€Ÿåº¦ å•ä½m/s
+  fp32 vx_min_speed;  //åé€€æ–¹å‘æœ€å¤§é€Ÿåº¦ å•ä½m/s
+  fp32 vy_max_speed;  //å·¦æ–¹å‘æœ€å¤§é€Ÿåº¦ å•ä½m/s
+  fp32 vy_min_speed;  //å³æ–¹å‘æœ€å¤§é€Ÿåº¦ å•ä½m/s
+  fp32 wz_max_speed;  //å·¦æ–¹å‘æœ€å¤§é€Ÿåº¦ å•ä½m/s
+  fp32 wz_min_speed;  //å³æ–¹å‘æœ€å¤§é€Ÿåº¦ å•ä½m/s
 	
-	fp32 chassis_yaw;   //ÍÓÂİÒÇºÍÔÆÌ¨µç»úµş¼ÓµÄyaw½Ç¶È
-  fp32 chassis_pitch; //ÍÓÂİÒÇºÍÔÆÌ¨µç»úµş¼ÓµÄpitch½Ç¶È
-  fp32 chassis_roll;  //ÍÓÂİÒÇºÍÔÆÌ¨µç»úµş¼ÓµÄroll½Ç¶È
+	fp32 chassis_yaw;   //é™€èºä»ªå’Œäº‘å°ç”µæœºå åŠ çš„yawè§’åº¦
+  fp32 chassis_pitch; //é™€èºä»ªå’Œäº‘å°ç”µæœºå åŠ çš„pitchè§’åº¦
+  fp32 chassis_roll;  //é™€èºä»ªå’Œäº‘å°ç”µæœºå åŠ çš„rollè§’åº¦
 
 	DebugData chassis_debug_data;
 
 	
 } chassis_move_t;
 
-void SearchMax(float *Max,float *Data);//ÕÒDataÊı×éÖĞµÄ×î´óÖµ
+void SearchMax(float *Max,float *Data);//æ‰¾Dataæ•°ç»„ä¸­çš„æœ€å¤§å€¼
 static float Find_min_Angle(int16_t angle1,float angle2);
 static void chassis_init(chassis_move_t *init);
 static void chassis_set_mode(chassis_move_t *chassis_move_mode);

@@ -26,8 +26,6 @@ void dm_motor_init(void)
 	memset(&motor[MotorPitch1],0, sizeof(motor[MotorPitch1]));
 	memset(&motor[MotorPitch2],0, sizeof(motor[MotorPitch2]));
 	memset(&motor[MotorRoll1],0, sizeof(motor[MotorRoll1]));
-//    memset(&motor[MotorPitch3],0, sizeof(motor[MotorPitch3]));
-//	memset(&motor[MotorRoll2],0, sizeof(motor[MotorRoll2]));
 	memset(&motor[MotorGrip],0, sizeof(motor[MotorGrip]));
 	//MotorYaw的电机信息
 	motor[MotorYaw].id			  = 0x01;
@@ -71,20 +69,6 @@ void dm_motor_init(void)
 	motor[MotorPitch2].tmp.PMAX	  = 3.14f;
 	motor[MotorPitch2].tmp.VMAX	  = 20.0f;
 	motor[MotorPitch2].tmp.TMAX	  = 120.0f;
-	// //MotorRoll1的电机信息
-	// motor[MotorRoll1].id			  = 0x04;
-	// motor[MotorRoll1].mst_id		  = 0x44; 
-	// motor[MotorRoll1].tmp.read_flag = 1;
-	// motor[MotorRoll1].ctrl.mode	  =mit_mode;
-	// motor[MotorRoll1].ctrl.vel_set  = 0.0f;
-	// motor[MotorRoll1].ctrl.pos_set  = 0.0f;
-	// motor[MotorRoll1].ctrl.tor_set  = 0.0f;
-	// motor[MotorRoll1].ctrl.cur_set  = 0.0f;
-	// motor[MotorRoll1].ctrl.kp_set	  = 0.0f;
-	// motor[MotorRoll1].ctrl.kd_set	  = 0.0f;
-	// motor[MotorRoll1].tmp.PMAX	  = 3.14f;
-	// motor[MotorRoll1].tmp.VMAX	  = 30.0f;
-	// motor[MotorRoll1].tmp.TMAX	  = 10.0f;
 
 	//MotorRoll1的电机信息
 	motor[MotorRoll1].id			  = 0x04;
@@ -93,43 +77,10 @@ void dm_motor_init(void)
 	motor[MotorRoll1].ctrl.mode	  =pos_mode;
 	motor[MotorRoll1].ctrl.vel_set  = 3.1415926f;
 	motor[MotorRoll1].ctrl.pos_set  = 6.283f;
-	// motor[MotorRoll1].ctrl.tor_set  = 0.0f;
-	// motor[MotorRoll1].ctrl.cur_set  = 0.0f;
-	// motor[MotorRoll1].ctrl.kp_set	  = 0.0f;
-	// motor[MotorRoll1].ctrl.kd_set	  = 0.0f;
 	motor[MotorRoll1].tmp.PMAX	  = 3.14f;
 	motor[MotorRoll1].tmp.VMAX	  = 30.0f;
 	motor[MotorRoll1].tmp.TMAX	  = 10.0f;
     
-    //MotorPitch3的电机信息
-//	motor[MotorPitch3].id			  = 0x05;
-//	motor[MotorPitch3].mst_id		  = 0x55; 
-//	motor[MotorPitch3].tmp.read_flag = 1;
-//	motor[MotorPitch3].ctrl.mode	  =mit_mode;
-//	motor[MotorPitch3].ctrl.vel_set  = 0.0f;
-//	motor[MotorPitch3].ctrl.pos_set  = 0.0f;
-//	motor[MotorPitch3].ctrl.tor_set  = 0.0f;
-//	motor[MotorPitch3].ctrl.cur_set  = 0.0f;
-//	motor[MotorPitch3].ctrl.kp_set	  = 0.0f;
-//	motor[MotorPitch3].ctrl.kd_set	  = 0.0f;
-//	motor[MotorPitch3].tmp.PMAX	  = 3.14f;
-//	motor[MotorPitch3].tmp.VMAX	  = 30.0f;
-//	motor[MotorPitch3].tmp.TMAX	  = 10.0f;
-
-	// 设置MotorRoll2的电机信息
-//	motor[MotorRoll2].id			  = 0x06;
-//	motor[MotorRoll2].mst_id		  = 0x66; 
-//	motor[MotorRoll2].tmp.read_flag = 1;
-//	motor[MotorRoll2].ctrl.mode	  =mit_mode;
-//	motor[MotorRoll2].ctrl.vel_set  = 0.0f;
-//	motor[MotorRoll2].ctrl.pos_set  = 0.0f;
-//	motor[MotorRoll2].ctrl.tor_set  = 0.0f;
-//	motor[MotorRoll2].ctrl.cur_set  = 0.0f;
-//	motor[MotorRoll2].ctrl.kp_set	  = 0.0f;
-//	motor[MotorRoll2].ctrl.kd_set	  = 0.0f;
-//	motor[MotorRoll2].tmp.PMAX	  = PI;
-//	motor[MotorRoll2].tmp.VMAX	  = 45.0f;
-//	motor[MotorRoll2].tmp.TMAX	  = 10.0f;
 	// 设置grip的电机信息
 	motor[MotorGrip].id			  = 0x07;
 	motor[MotorGrip].mst_id		  = 0x77; 
@@ -232,9 +183,6 @@ void MotorCtrlSend(void)
 	osDelay(2);
 	dm_motor_ctrl_send(&hfdcan1, &motor[MotorPitch2]);
 	dm_motor_ctrl_send(&hfdcan2, &motor[MotorRoll1]);
-    
-//  dm_motor_ctrl_send(&hfdcan2, &motor[MotorPitch3]);
-//	dm_motor_ctrl_send(&hfdcan2, &motor[MotorRoll2]);
     osDelay(2);
 	dm_motor_ctrl_send(&hfdcan2, &motor[MotorGrip]);
 }
@@ -253,10 +201,6 @@ void MotorEnableSend(void)
 	osDelay(2);
 	dm_motor_enable(&hfdcan2, &motor[MotorRoll1]);
 	osDelay(2);
-//  dm_motor_enable(&hfdcan2, &motor[MotorPitch3]);
-//	osDelay(2);
-//	dm_motor_enable(&hfdcan2, &motor[MotorRoll2]);
-//	osDelay(2);
 	dm_motor_enable(&hfdcan2, &motor[MotorGrip]);
 }
 
@@ -271,9 +215,6 @@ void MotorDisableSend(void)
     osDelay(2);
 	dm_motor_disable(&hfdcan1, &motor[MotorPitch2]);
 	dm_motor_disable(&hfdcan2, &motor[MotorRoll1]);
-    
-//    dm_motor_disable(&hfdcan2, &motor[MotorPitch3]);
-//	dm_motor_disable(&hfdcan2, &motor[MotorRoll2]);
     osDelay(2);
 	dm_motor_disable(&hfdcan2, &motor[MotorGrip]);
 }
@@ -352,28 +293,3 @@ float rad_to_deg(float rad) {
 	return rad * (180.0f / 3.1415926f);
 }
 
-int StatusFlag[num],StatusPreFlag[num]; //电机状态变量
-void DMAMotorlive(motor_t *MotorData,uint8_t i)
-{
-    // 判断该时间段内是否接收过电机数据
-    if(StatusFlag[i] == StatusPreFlag[i])
-    {
-        // 电机断开连接
-        MotorData->status = Motor_DM_Status_DISABLE;
-    }
-    else
-    {
-        // 电机保持连接
-        MotorData->status = Motor_DM_Status_ENABLE;
-    }
-
-    StatusPreFlag[i] = StatusFlag[i];
-
-    if(MotorData->status == Motor_DM_Status_ENABLE)
-    {
-			if(MotorData->status !=1)
-				dm_motor_clear_err(&hfdcan2,MotorData);
-			
-      	dm_motor_enable(&hfdcan2,MotorData);
-    }
-}

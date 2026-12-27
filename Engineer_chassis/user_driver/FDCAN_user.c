@@ -6,8 +6,6 @@
 #include "user_lib.h"
 
 extern motor_t motor[num];
-//FDCAN_RxHeaderTypeDef pRxHeader;
-//uint8_t rx_data[8];
 
 motor_measure_t motor_drive[4],motor_course[4],motor_yaw;//4个驱动电机，4个航向电机
 int16_t VX_R=0,VY_R=0,WZ_R=0,MoDe_R=0;
@@ -239,12 +237,6 @@ void FDCAN2_RxFifo0RxHandler(uint32_t *StdId,uint8_t Data[8])
             break;
         }
     }
-//    for(uint8_t i=0;i<4;i++)
-//    {   
-//        float a=0.9f,b=0.9f;
-//        motor_course[i].speed_rpm=a*motor_course[i].speed_rpm+(1-a)*motor_course[i].last_speed_rpm;
-//        motor_course[i].ecd=b*motor_course[i].ecd+(1-b)*motor_course[i].last_ecd;
-//    }
 }
 void FDCAN3_RxFifo0RxHandler(uint32_t *StdId,uint8_t Data[8])
 {
@@ -276,36 +268,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
   }
   if(hfdcan==&hfdcan2)
   {
-//      if(HAL_FDCAN_GetRxMessage(&hfdcan2,FDCAN_RX_FIFO0, &pRxHeader, rx_data)==HAL_OK)
-//		 {
-//			switch (pRxHeader.Identifier)
-//			   {
-//					case 0x11:
-//					{
-//						dm_motor_fbdata(&motor[MotorYaw], rx_data);
-//						break;
-//					}
-//					case 0x22:
-//					{
-//						dm_motor_fbdata(&motor[MotorJ0], rx_data);
-//						break;
-//					}
-//					case 0x33:
-//					{
-//						dm_motor_fbdata(&motor[MotorJ1], rx_data);
-//						break;
-//					}
-//					case 0x44:
-//					{
-//						dm_motor_fbdata(&motor[MotorJ2], rx_data);
-//						break;
-//					}
-//					default:
-//					{
-//						break;
-//					}			
-//		      }
-//          }
+
     HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &FDCAN2_RxFrame.Header, FDCAN2_RxFrame.Data);
 	FDCAN2_RxFifo0RxHandler(&FDCAN2_RxFrame.Header.Identifier,FDCAN2_RxFrame.Data);
   }
